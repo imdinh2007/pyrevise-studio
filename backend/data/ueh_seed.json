@@ -1,0 +1,4583 @@
+{
+  "decks": [
+    {
+      "id": "deck_ueh_cs_python",
+      "title": "UEH CS & Python Revision (TS. Đặng Trí Dũng)",
+      "description": "Complete 8-chapter revision bank built from the 157-page UEH University Python & Computer Science lecture slides, official review MCQs, homework exercises, and Python edge-case gotchas.",
+      "source_pdf": "ilovepdf_merged_compressed-lky4rt.pdf",
+      "is_seed": true
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01",
+      "deck_id": "deck_ueh_cs_python",
+      "order_index": 1,
+      "title": "Operators, math Module & Boolean Logic",
+      "subtitle_vi": "Python như máy tính & Toán tử logic",
+      "page_range": "P1–23",
+      "summary_md": "### Key Concepts\n- **Arithmetic operators**: `+`, `-`, `*`, `/` (always returns `float`), `//` (floor division), `%` (modulo), `**` (exponentiation, right-associative).\n- **Precedence**: `()` → `**` → unary `+/-` → `*`, `/`, `//`, `%` → `+`, `-` → comparisons → `not` → `and` → `or`.\n- **Assignment shortcuts**: `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `//=`, `**=`. Chained (`x = y = z = 10`) and tuple unpacking (`x, y, z = 1, 2, 3`) are valid.\n- **Comparison & Logical**: `==`, `!=`, `<`, `<=`, `>`, `>=`, `and`, `or`, `not`.\n- **`math` module**: `math.sqrt(x)`, `math.log(x)` (**natural log ln(x)**), `math.log10(x)`, `math.factorial(n)`, `math.sin/cos(rad)`, `math.pi`, `math.e`, `math.exp(x)`.",
+      "gotchas_md": "### Edge Cases & Gotchas\n- **`/` vs `//`**: `6 / 2` returns `3.0` (`float`). `-5 // 2` is **`-3`** (floors toward `-∞`, NOT truncation toward zero!).\n- **Division by zero**: `1 / 0`, `1 // 0`, `1 % 0` all raise `ZeroDivisionError`.\n- **Right-associative `**`**: `2 ** 3 ** 2` is `2 ** (3 ** 2) = 512`, NOT `(2 ** 3) ** 2 = 64`.\n- **`math.log(x)` is base e (ln)**: Use `math.log10(x)` for base 10 and `math.log2(x)` for base 2.\n- **Floating-point precision**: `0.1 + 0.2 == 0.3` is `False` (`0.30000000000000004`). Use `math.isclose()`.\n- **Short-circuiting**: `False and (1 / 0)` returns `False` without crashing; `and`/`or` return the **deciding operand**, not always a `bool`!\n- **`round()` banker's rounding**: `round(2.5)` is `2`, `round(3.5)` is `4` (rounds half to even).\n- **`bool` is a subclass of `int`**: `True + True == 2`, `1 == True` is `True`."
+    },
+    {
+      "id": "ch02",
+      "deck_id": "deck_ueh_cs_python",
+      "order_index": 2,
+      "title": "Strings, Indexing, Slicing & Methods",
+      "subtitle_vi": "Chuỗi trong Python",
+      "page_range": "P24–37",
+      "summary_md": "### Key Concepts\n- Strings are **immutable** sequences wrapped in `'...'`, `\"...\"`, or triple quotes `'''...'''`.\n- **Indexing**: starts at `0`; negative indices count from the end (`-1` is the last char).\n- **Slicing**: `s[start:stop:step]` includes `start`, **excludes** `stop`.\n- **Concatenation & membership**: `+` joins strings, `*` repeats strings, `in` / `not in` tests substrings, `len(s)` counts every character (including spaces!).\n- **Common methods**: `.lower()`, `.upper()`, `.strip()`, `.split()`, `.replace(old, new)`, `.count(sub)`, `.find(sub)` (`-1` if absent), `.isdigit()`, `.isalpha()`.",
+      "gotchas_md": "### Edge Cases & Gotchas\n- **Out-of-bounds slicing NEVER raises `IndexError`!** If `a = \"hi\"`, then `a[0:100]` returns `\"hi\"` and `a[50:100]` returns `\"\"`. Only direct indexing `a[100]` raises `IndexError`!\n- **Empty slice directions**: `a[5:2]` (positive default step) is `\"\"`; `a[1:4:-1]` (negative step going forward) is `\"\"`. Use `a[::-1]` to reverse.\n- **Immutability**: `s[0] = \"H\"` raises `TypeError`. `.upper()` / `.replace()` return a **new string** and do not modify `s` in place.\n- **`find()` vs `index()`**: `s.find(\"x\")` returns `-1` if missing; `s.index(\"x\")` raises `ValueError`.\n- **`len(\"kiem tra\")` is `8`**: Spaces count as characters!\n- **Type mismatch in `+`**: `\"Age: \" + 20` raises `TypeError` — convert with `str(20)` or use an f-string."
+    },
+    {
+      "id": "ch03",
+      "deck_id": "deck_ueh_cs_python",
+      "order_index": 3,
+      "title": "Collections (list, tuple, set, dict) & range()",
+      "subtitle_vi": "Danh sách, Bộ giá trị, Tập hợp, Từ điển & range()",
+      "page_range": "P38–65",
+      "summary_md": "### Key Concepts\n- **`list` `[...]`**: ordered, mutable, allows duplicates. Methods: `.append()`, `.insert(i, x)`, `.pop()`, `.remove(x)`, `.sort()`, `.reverse()`.\n- **`tuple` `(...)`**: ordered, **immutable**, allows duplicates. Single-element tuple needs a trailing comma: `(5,)`.\n- **`set` `{...}`**: unordered, mutable, **unique hashable elements**. Operations: union `|` / `.union()`, intersection `&` / `.intersection()`, difference `-` / `.difference()`.\n- **`dict` `{k: v}`**: key–value mapping (insertion-ordered since Python 3.7). Keys must be hashable. Methods: `.keys()`, `.values()`, `.items()`, `.get(k, default)`.\n- **`range(start, stop[, step])`**: lazy sequence of ints excluding `stop`. Negative step counts down.",
+      "gotchas_md": "### Edge Cases & Gotchas\n- **`list.sort()` and `list.append()` return `None`!** Writing `a = a.sort()` destroys your list reference and sets `a = None`. Use `sorted(a)` to get a new sorted list.\n- **Aliasing vs copying**: `b = a` points to the **same** list. Mutating `b` mutates `a`! Copy with `a.copy()` or `a[:]`.\n- **Nested multiplication trap**: `grid = [[0]*3]*3` shares the same inner list across all 3 rows!\n- **`(5)` vs `(5,)`**: `(5)` is just `int(5)`. A 1-element tuple requires a comma: `(5,)`.\n- **Mutable item inside a tuple**: `t = ([1, 2], 3); t[0].append(4)` works — tuple immutability only protects the element references!\n- **`{}` is an empty `dict`, NOT a `set`!** Always use `set()` for an empty set.\n- **`d[key]` vs `d.get(key)`**: `d[missing]` raises `KeyError`; `d.get(missing)` returns `None` (or your default).\n- **Unhashable keys/set items**: Lists/dicts cannot be dict keys or set elements (`TypeError`).\n- **`range(5, 1)` is empty**: Without `step=-1`, `range` only counts upward. `range(1, 5, 0)` raises `ValueError`."
+    },
+    {
+      "id": "ch04",
+      "deck_id": "deck_ueh_cs_python",
+      "order_index": 4,
+      "title": "Algorithm Flowcharts",
+      "subtitle_vi": "Lưu đồ thuật toán (ANSI / ISO 5807)",
+      "page_range": "P66–68",
+      "summary_md": "### Standard ANSI / ISO 5807 Shapes\n- **Flowline (Arrow)**: shows execution direction (standard flow: top-to-bottom, left-to-right).\n- **Terminal / Terminator (Oval / Pill)**: Start or End of a program/subroutine.\n- **Process (Rectangle)**: assignment, calculation, or data transformation step.\n- **Decision (Diamond)**: conditional branch (`if` / `while` check) with Yes/No or True/False paths.\n- **Input / Output (Parallelogram)**: reading input or printing/displaying output.\n- **Annotation / Comment**: open rectangle with dashed/solid line adding notes.\n- **Predefined Process (Rectangle with double vertical bars)**: calling an already-defined function/subroutine.\n- **On-page Connector (Small circle)** vs **Off-page Connector (Pentagon / Home plate)**.\n- **Data File / Database (Cylinder)**, **Document (Wavy bottom)**, **Manual Operation (Inverted trapezoid)**, **Manual Input (Sloped-top quad)**, **Preparation / Initialization (Hexagon)**.",
+      "gotchas_md": "### Common Exam Mix-Ups\n- **Process vs Predefined Process**: Plain rectangle = regular operation; rectangle with **two vertical side bars** = calling a subroutine/function defined elsewhere.\n- **Input/Output vs Manual Input**: Parallelogram = general I/O (read/print); sloped-top quadrilateral = keyboard / manual input specifically.\n- **On-page vs Off-page Connector**: Circle = same page; pentagon (pointing down) = continues onto another page.\n- **Decision vs Terminal**: Diamond = branching condition (at least two outgoing arrows); Oval = Start/End (only one outgoing arrow for Start, zero for End)."
+    },
+    {
+      "id": "ch05",
+      "deck_id": "deck_ueh_cs_python",
+      "order_index": 5,
+      "title": "NumPy Arrays & Matrix Operations",
+      "subtitle_vi": "Mảng NumPy trong Python",
+      "page_range": "P69–75, P143–145",
+      "summary_md": "### Key Concepts\n- Import convention: `import numpy as np`.\n- Creation: `np.array(...)`, `np.zeros(shape)`, `np.ones(shape)`, `np.full(shape, val)`, `np.arange(start, stop, step)`, `np.linspace(start, stop, num)`.\n- Inspection: `.shape`, `.ndim`, `.size`, `.dtype`.\n- Vectorized ops: `+`, `-`, `*`, `/`, `**`, `np.sin`, `np.cos`, `np.abs`, boolean masking `arr[arr % 3 != 0] *= -1`, `np.where(cond, x, y)`.\n- 2D slicing: `m[row_slice, col_slice]` (e.g., `m[:, :mid]` for left half of matrix).",
+      "gotchas_md": "### Edge Cases & Gotchas\n- **Slicing returns a VIEW, not a copy!** Modifying `sub = a[1:3]; sub[0] = 99` also mutates `a[1]`! Use `.copy()` for an independent array.\n- **`np.arange` vs `np.linspace`**: `np.arange(a, b, step)` **excludes** `b` (and can suffer float rounding near the endpoint, like `np.arange(0, 1.01, 0.01)`!). `np.linspace(a, b, n)` **includes** `b` by default.\n- **`*` vs `@`**: In NumPy, `A * B` is **element-wise** multiplication. Matrix multiplication is `A @ B` or `np.dot(A, B)`.\n- **Integer `dtype` truncation**: Assigning `3.9` into an integer NumPy array silently truncates it to `3`!\n- **`np.full((2, 3), 2)` vs `np.ones`**, and `m[:, 2:3]` keeps **2D shape `(rows, 1)`** while `m[:, 2]` collapses to **1D shape `(rows,)`**!\n- **Boolean masking with `and`/`or` fails**: Use `&`, `|`, `~` with parentheses: `(a > 0) & (a < 5)`."
+    },
+    {
+      "id": "ch06",
+      "deck_id": "deck_ueh_cs_python",
+      "order_index": 6,
+      "title": "Functions, Scope, Nested Functions & lambda",
+      "subtitle_vi": "Hàm trong Python & Hàm ẩn danh",
+      "page_range": "P76–86",
+      "summary_md": "### Key Concepts\n- Define with `def name(param1, param2=default):` and exit/send values back with `return`.\n- Positional vs keyword arguments: `hoc_sinh(ten=\"An\", tuoi=20)`.\n- **Scope**: local variables live inside the function; global variables live at module scope (use `global x` only when reassigning a global inside a function).\n- **Nested functions**: functions defined inside another function can read outer variables (closures).\n- **`lambda` functions**: compact single-expression anonymous functions, e.g. `sorted(students, key=lambda x: int(x[\"Score\"]), reverse=True)`.\n- **Built-ins**: `abs()`, `max()`, `min()`, `round()`, `pow()`, `sum()`, `len()`, `type()`.",
+      "gotchas_md": "### Edge Cases & Gotchas\n- **Implicit `None` return**: A function that only calls `print()` (or hits the end without `return`) returns `None`.\n- **`UnboundLocalError`**: Assigning to `x` anywhere inside a function makes `x` local for the *entire* function — reading `x` before assigning raises `UnboundLocalError` even if a global `x` exists!\n- **Mutable default argument trap**: `def add(item, lst=[]):` reuses the **same list across calls**! Always default to `None` and create `[]` inside.\n- **Keyword after positional rule**: `f(a=1, 2)` is a `SyntaxError` — positional arguments must come before keyword arguments.\n- **Code after `return` is unreachable** and never executes."
+    },
+    {
+      "id": "ch07",
+      "deck_id": "deck_ueh_cs_python",
+      "order_index": 7,
+      "title": "Conditionals (if, elif, else & Ternary)",
+      "subtitle_vi": "Câu lệnh điều kiện trong Python",
+      "page_range": "P87–97, P147–150",
+      "summary_md": "### Key Concepts\n- `if condition:` → `elif condition2:` → `else:` executes **at most one branch** (the first condition evaluating to truthy).\n- **Indentation** (4 spaces) defines code blocks in Python.\n- **Ternary (conditional expression)**: `value_if_true if condition else value_if_false`.\n- **Chained comparisons**: `0 <= x <= 10` is valid and equivalent to `(0 <= x) and (x <= 10)`.\n- **Truthiness**: `0`, `0.0`, `\"\"`, `[]`, `()`, `{}`, `set()`, and `None` are falsy; non-empty collections and non-zero numbers are truthy.",
+      "gotchas_md": "### Edge Cases & Gotchas\n- **Multiple `if`s vs `if/elif`**: Separate `if` statements ALL get evaluated independently; `elif` stops at the first match!\n- **Order matters in `elif` chains**: Checking `score >= 60` before `score >= 90` classifies `95` as `\"D-\"` instead of `\"A\"`.\n- **Boundary checks (`<` vs `<=`)**: For `my_nuke_alarm`, disagreeing by *strictly more than* 10 means `abs(s1 - s2) > 10` (so difference `10` is `\"normal\"`, not `\"alarm!\"`).\n- **Floating-point triangle / border checks**: With `0.1 + 0.2`, exact `x + y == 1` can be subtly off — be mindful of tolerances when comparing computed floats!\n- **`=` vs `==`**: Using `if x = 5:` raises `SyntaxError`."
+    },
+    {
+      "id": "ch08",
+      "deck_id": "deck_ueh_cs_python",
+      "order_index": 8,
+      "title": "Loops (for, while, break & continue)",
+      "subtitle_vi": "Vòng lặp for, while, break, continue",
+      "page_range": "P98–110, P151–153",
+      "summary_md": "### Key Concepts\n- **`for x in iterable:`** iterates over sequences (`str`, `list`, `tuple`, `range`, `dict` keys).\n- **`while condition:`** repeats as long as `condition` stays truthy.\n- **`break`**: exits the **innermost** enclosing loop immediately.\n- **`continue`**: skips the rest of the current iteration and jumps to the next iteration check.\n- **Loop `else:`**: runs **only if** the loop terminated normally without hitting `break`.",
+      "gotchas_md": "### Edge Cases & Gotchas\n- **Infinite loop with `continue` in `while`**: If `i += 1` is placed *after* `continue`, `i` stops changing and loops forever!\n- **`for` loop variable leaks after loop**: After `for i in [1, 2, 3, 3, 2, 1]:`, `i` still exists and holds `1`.\n- **Nested loop `break`**: Only breaks the **inner** loop, not the outer loop.\n- **Modifying a list while iterating over it**: Removing items shifts indices and skips elements! Iterate over a copy (`lst[:]`) or build a new list.\n- **Negative modulo in Python**: `-1 % 2` evaluates to **`1`** (not `-1`), because `%` always takes the sign of the divisor!\n- **Prime number edge case**: `1`, `0`, and negative integers are NOT prime (`snt(1) == 0`)."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "mcq_c1_01",
+      "chapter_id": "ch01",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What is the result of the following expression? (UEH Review Q6)",
+      "code_snippet": "5 // 2",
+      "options": [
+        "1",
+        "2.5",
+        "2",
+        "All are wrong"
+      ],
+      "correct_index": 2,
+      "explanation": "`//` is floor division. `5 // 2` divides 5 by 2 and floors `2.5` down to `2` (an `int`)."
+    },
+    {
+      "id": "mcq_c1_02",
+      "chapter_id": "ch01",
+      "question_type": "bug_spotting",
+      "is_gotcha": true,
+      "gotcha_tag": "Division & Math",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What happens when Python evaluates this expression? (UEH Review Q7)",
+      "code_snippet": "1 / 0",
+      "options": [
+        "0",
+        "None",
+        "Raises an error (ZeroDivisionError)",
+        "inf"
+      ],
+      "correct_index": 2,
+      "explanation": "Python does not return `inf` or `None` for scalar division by zero — it immediately raises `ZeroDivisionError`."
+    },
+    {
+      "id": "mcq_c1_03",
+      "chapter_id": "ch01",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What is the output of this code? (UEH Review Q8)",
+      "code_snippet": "import math\nmath.log10(10)",
+      "options": [
+        "1.0",
+        "10",
+        "Raises an error",
+        "All are wrong"
+      ],
+      "correct_index": 0,
+      "explanation": "`math.log10(10)` returns the base-10 logarithm of 10, which is `1.0` (a `float`)."
+    },
+    {
+      "id": "mcq_c1_04",
+      "chapter_id": "ch01",
+      "question_type": "conceptual",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What does the value `None` represent in Python? (UEH Review Q9)",
+      "code_snippet": "",
+      "options": [
+        "Closest approximation",
+        "Positive infinity",
+        "Absence of a value",
+        "No solution (error)"
+      ],
+      "correct_index": 2,
+      "explanation": "`None` is Python's singleton object representing the absence of a value (type `NoneType`)."
+    },
+    {
+      "id": "mcq_c1_05",
+      "chapter_id": "ch01",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "Evaluate the expression below. (UEH Review Q10)",
+      "code_snippet": "2**3*2//2",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "All are wrong"
+      ],
+      "correct_index": 2,
+      "explanation": "Precedence: `2**3` is `8`; then `*` and `//` evaluate left-to-right: `(8 * 2) // 2 = 16 // 2 = 8`."
+    },
+    {
+      "id": "mcq_c1_06",
+      "chapter_id": "ch01",
+      "question_type": "conceptual",
+      "is_gotcha": true,
+      "gotcha_tag": "Division & Math",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What does `math.log(x)` compute in Python? (UEH Review Q13)",
+      "code_snippet": "import math\nmath.log(math.e)",
+      "options": [
+        "Natural logarithm ln(x)",
+        "Base-10 logarithm log10(x)",
+        "Base-2 logarithm log2(x)",
+        "Factorial of x"
+      ],
+      "correct_index": 0,
+      "explanation": "Unlike calculators where `log` means base 10, `math.log(x)` defaults to the natural logarithm (base *e*), so `math.log(math.e) == 1.0`. Use `math.log10(x)` for base 10."
+    },
+    {
+      "id": "mcq_c1_07",
+      "chapter_id": "ch01",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "Given `a = 5, b = 4, c = 3`, what is `(a*b)//c`? (UEH Review Q14)",
+      "code_snippet": "a, b, c = 5, 4, 3\nprint((a * b) // c)",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "All are wrong (result is 6)"
+      ],
+      "correct_index": 3,
+      "explanation": "`5 * 4 = 20`, and `20 // 3 = 6`, which is not among choices a–c, so 'All are wrong' is correct!"
+    },
+    {
+      "id": "mcq_c1_08",
+      "chapter_id": "ch01",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "Given `a = 5, b = 2, c = 3`, what does `(a > 5) and (c < 2) or (b == 2)` evaluate to? (UEH Review Q15)",
+      "code_snippet": "a, b, c = 5, 2, 3\nprint((a > 5) and (c < 2) or (b == 2))",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "SyntaxError"
+      ],
+      "correct_index": 0,
+      "explanation": "`and` binds tighter than `or`: `(False and False) or True` evaluates to `False or True` = `True`."
+    },
+    {
+      "id": "mcq_c1_09",
+      "chapter_id": "ch01",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Division & Math",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What does floor division with a negative numerator return in Python?",
+      "code_snippet": "print(-5 // 2, 6 / 2)",
+      "options": [
+        "-2 3",
+        "-3 3.0",
+        "-2 3.0",
+        "-3 3"
+      ],
+      "correct_index": 1,
+      "explanation": "`//` always floors toward **negative infinity**, so `-5 // 2` is `-3` (not `-2`). And `/` always produces a `float`, so `6 / 2` is `3.0`."
+    },
+    {
+      "id": "mcq_c1_10",
+      "chapter_id": "ch01",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Division & Math",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What do these two expressions print?",
+      "code_snippet": "print(2 ** 3 ** 2, 0.1 + 0.2 == 0.3)",
+      "options": [
+        "64 True",
+        "512 True",
+        "64 False",
+        "512 False"
+      ],
+      "correct_index": 3,
+      "explanation": "`**` is **right-associative** (`2 ** (3 ** 2) = 2 ** 9 = 512`), and binary IEEE 754 floats give `0.1 + 0.2 == 0.30000000000000004`, so `== 0.3` is `False`."
+    },
+    {
+      "id": "mcq_c1_11",
+      "chapter_id": "ch01",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Division & Math",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What happens when Python evaluates `False and (1 / 0)` and `round(2.5)`?",
+      "code_snippet": "print(False and (1 / 0), round(2.5))",
+      "options": [
+        "Raises ZeroDivisionError",
+        "False 3",
+        "False 2",
+        "True 2"
+      ],
+      "correct_index": 2,
+      "explanation": "`and` **short-circuits**: since the left side is `False`, `1 / 0` is never evaluated. Python 3 `round()` uses round-half-to-even (banker's rounding), so `round(2.5)` is `2`."
+    },
+    {
+      "id": "mcq_c1_12",
+      "chapter_id": "ch01",
+      "question_type": "bug_spotting",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "Which statement about variable assignment in Python is TRUE? (UEH Review Q16)",
+      "code_snippet": "# Option a: x = y = z = 10\n# Option b: x = 10; y = 10; z = 10\n# Option c: x, y, z = 10, 10, 10\n# Option d: x, y, z = 10",
+      "options": [
+        "Only x = y = z = 10 is valid",
+        "x, y, z = 10 is valid",
+        "x, y, z = 10 raises TypeError",
+        "x = y = z = 10 raises SyntaxError"
+      ],
+      "correct_index": 2,
+      "explanation": "Unpacking requires an iterable on the right side. `x, y, z = 10` raises `TypeError: cannot unpack non-iterable int object`! (Note: the PDF Q16 had a typo with `x,y,z = 10`.)"
+    },
+    {
+      "id": "mcq_c2_01",
+      "chapter_id": "ch02",
+      "question_type": "output_tracing",
+      "is_gotcha": true,
+      "gotcha_tag": "Slicing & Indexing",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What is the value of `n` after running this code? (UEH Review Q17)",
+      "code_snippet": "S = \"kiem tra\"\nn = len(S)",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "correct_index": 1,
+      "explanation": "Spaces count as characters in Python strings: `'k','i','e','m',' ','t','r','a'` = 8 characters."
+    },
+    {
+      "id": "mcq_c2_02",
+      "chapter_id": "ch02",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Slicing & Indexing",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What happens when you slice far past the end of a short string?",
+      "code_snippet": "a = \"hi\"\nprint(a[0:100])",
+      "options": [
+        "Raises IndexError",
+        "Prints \"hi\"",
+        "Prints \"hi\" padded with spaces",
+        "Prints None"
+      ],
+      "correct_index": 1,
+      "explanation": "Python **clamps slice bounds silently**! `a[0:100]` safely returns `'hi'`. By contrast, direct single-element indexing `a[100]` raises `IndexError`."
+    },
+    {
+      "id": "mcq_c2_03",
+      "chapter_id": "ch02",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Slicing & Indexing",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "Compare `a[100]` and `a[100:200]` when `a = 'hi'`. What happens?",
+      "code_snippet": "a = \"hi\"\nprint(repr(a[100:200]))\nprint(a[100])",
+      "options": [
+        "Both raise IndexError",
+        "Both return ''",
+        "First prints '', second raises IndexError",
+        "First raises IndexError, second prints ''"
+      ],
+      "correct_index": 2,
+      "explanation": "Slicing beyond the length returns an empty string `''` without error; indexing a single out-of-range position raises `IndexError: string index out of range`."
+    },
+    {
+      "id": "mcq_c2_04",
+      "chapter_id": "ch02",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Slicing & Indexing",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What does this negative-step slice print?",
+      "code_snippet": "s = \"Python\"\nprint(repr(s[1:4:-1]), repr(s[4:1:-1]))",
+      "options": [
+        "'hty' 'oht'",
+        "'' 'oht'",
+        "'yth' 'oht'",
+        "Raises ValueError"
+      ],
+      "correct_index": 1,
+      "explanation": "With a negative step (`-1`), Python moves **right to left**. Starting at index `1` and trying to reach `4` moving left stops immediately, yielding `''`. `s[4:1:-1]` walks 4 → 3 → 2 → `'oht'`."
+    },
+    {
+      "id": "mcq_c2_05",
+      "chapter_id": "ch02",
+      "question_type": "bug_spotting",
+      "is_gotcha": true,
+      "gotcha_tag": "Mutability & Aliasing",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "Why does this snippet fail?",
+      "code_snippet": "msg = \"hello\"\nmsg[0] = \"H\"",
+      "options": [
+        "Strings are immutable (TypeError)",
+        "Index 0 is reserved",
+        "Single quotes required",
+        "Produces 'Hello' with no error"
+      ],
+      "correct_index": 0,
+      "explanation": "Strings are **immutable** in Python. You cannot assign to an index; instead construct a new string like `'H' + msg[1:]`."
+    },
+    {
+      "id": "mcq_c2_06",
+      "chapter_id": "ch02",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What does the following code output?",
+      "code_snippet": "msg = \"Hello world\"\nprint(msg.upper())\nprint(msg)",
+      "options": [
+        "HELLO WORLD\\nHELLO WORLD",
+        "HELLO WORLD\\nHello world",
+        "Hello world\\nHello world",
+        "Raises AttributeError"
+      ],
+      "correct_index": 1,
+      "explanation": "String methods like `.upper()` never mutate the original string; they return a new uppercase copy."
+    },
+    {
+      "id": "mcq_c2_07",
+      "chapter_id": "ch02",
+      "question_type": "conceptual",
+      "is_gotcha": true,
+      "gotcha_tag": "Slicing & Indexing",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "How do `s.find('z')` and `s.index('z')` differ when `'z'` is not in `s = 'Python'`?",
+      "code_snippet": "s = \"Python\"\nprint(s.find(\"z\"))",
+      "options": [
+        "Both return -1",
+        "Both raise ValueError",
+        "find() returns -1; index() raises ValueError",
+        "find() returns None; index() returns -1"
+      ],
+      "correct_index": 2,
+      "explanation": "Use `.find()` when a missing substring is expected (returns `-1`); `.index()` raises `ValueError` if not found."
+    },
+    {
+      "id": "mcq_c2_08",
+      "chapter_id": "ch02",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What is printed by this code? (UEH Review Q46)",
+      "code_snippet": "S1 = '01'\nS2 = 'a1'\nS3 = ''\nn = 0\nfor i in S1:\n    for j in S2:\n        if i == j:\n            S3 = S3 + i\n        else:\n            S3 = S3 + '-'\n            n = n + 1\nprint(S3)",
+      "options": [
+        "'---1'",
+        "'-1-'",
+        "'1--'",
+        "All are wrong"
+      ],
+      "correct_index": 0,
+      "explanation": "Pairs compared: `('0','a')`→`'-'`, `('0','1')`→`'-'`, `('1','a')`→`'-'`, `('1','1')`→`'1'`. So `S3 == '---1'` and `n == 3`."
+    },
+    {
+      "id": "mcq_c2_09",
+      "chapter_id": "ch02",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What does `n` equal in the snippet from UEH Review Q46–Q47?",
+      "code_snippet": "S1 = '01'\nS2 = 'a1'\nS3 = ''\nn = 0\nfor i in S1:\n    for j in S2:\n        if i == j:\n            S3 = S3 + i\n        else:\n            S3 = S3 + '-'\n            n = n + 1\nprint(n)",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "Out of 4 character-pair comparisons, 3 mismatch (`else` branch runs), incrementing `n` to `3`."
+    },
+    {
+      "id": "mcq_c2_10",
+      "chapter_id": "ch02",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Slicing & Indexing",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What does `'Python'[::-1]` return, and what does `'Python'[5:2]` return?",
+      "code_snippet": "s = \"Python\"\nprint(s[::-1], repr(s[5:2]))",
+      "options": [
+        "nohtyP ''",
+        "nohtyP 'noh'",
+        "Raises ValueError",
+        "nohtyP 'tho'"
+      ],
+      "correct_index": 0,
+      "explanation": "`[::-1]` reverses the string (`'nohtyP'`). `s[5:2]` uses default step `+1`, so starting at 5 past stop 2 yields `''`."
+    },
+    {
+      "id": "mcq_c3_01",
+      "chapter_id": "ch03",
+      "question_type": "conceptual",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "Which statement correctly defines a Python list `M`? (UEH Review Q18)",
+      "code_snippet": "",
+      "options": [
+        "M = 1,2,3,4",
+        "M = [1,2,3,4]",
+        "M = [1 2 3 4]",
+        "None of the above"
+      ],
+      "correct_index": 1,
+      "explanation": "`M = 1,2,3,4` creates a `tuple`, and `[1 2 3 4]` is a `SyntaxError` without commas. Lists use square brackets with commas: `[1, 2, 3, 4]`."
+    },
+    {
+      "id": "mcq_c3_02",
+      "chapter_id": "ch03",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What is the value of `n` after running this code? (UEH Review Q19)",
+      "code_snippet": "M = (1, 2, 3, 4)\nn = M.index(2)",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "All are wrong"
+      ],
+      "correct_index": 1,
+      "explanation": "Tuple indexing starts at `0`, so value `2` is located at index `1`."
+    },
+    {
+      "id": "mcq_c3_03",
+      "chapter_id": "ch03",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Mutability & Aliasing",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What does this print? (Classic Python trap!)",
+      "code_snippet": "nums = [3, 1, 2]\nres = nums.sort()\nprint(res, nums)",
+      "options": [
+        "[1, 2, 3] [1, 2, 3]",
+        "None [1, 2, 3]",
+        "[1, 2, 3] [3, 1, 2]",
+        "None [3, 1, 2]"
+      ],
+      "correct_index": 1,
+      "explanation": "`list.sort()` sorts **in place** and returns `None`! Use `sorted(nums)` if you want a new sorted list returned."
+    },
+    {
+      "id": "mcq_c3_04",
+      "chapter_id": "ch03",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Mutability & Aliasing",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What is `a` after modifying `b`?",
+      "code_snippet": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+      "options": [
+        "[1, 2, 3]",
+        "[1, 2, 3, 4]",
+        "[4]",
+        "Raises TypeError"
+      ],
+      "correct_index": 1,
+      "explanation": "`b = a` creates an **alias** pointing to the exact same list object in memory. Use `b = a.copy()` or `b = a[:]` to make a separate copy."
+    },
+    {
+      "id": "mcq_c3_05",
+      "chapter_id": "ch03",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Mutability & Aliasing",
+      "difficulty": "hard",
+      "source": "pdf_original",
+      "prompt": "What does `grid` look like after setting `grid[0][0] = 9`?",
+      "code_snippet": "grid = [[0] * 2] * 3\ngrid[0][0] = 9\nprint(grid)",
+      "options": [
+        "[[9, 0], [0, 0], [0, 0]]",
+        "[[9, 0], [9, 0], [9, 0]]",
+        "[[9, 9], [0, 0], [0, 0]]",
+        "Raises TypeError"
+      ],
+      "correct_index": 1,
+      "explanation": "Multiplying a list of lists copies the **reference** to the inner list 3 times! All three rows point to the same inner list. Use `[[0]*2 for _ in range(3)]` instead."
+    },
+    {
+      "id": "mcq_c3_06",
+      "chapter_id": "ch03",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Collections",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What are `type((5))` and `type((5,))` and `type({})`?",
+      "code_snippet": "print(type((5)).__name__, type((5,)).__name__, type({}).__name__)",
+      "options": [
+        "tuple tuple set",
+        "int tuple set",
+        "int tuple dict",
+        "int int dict"
+      ],
+      "correct_index": 2,
+      "explanation": "Parentheses alone around `5` are grouping (`int`). A 1-element tuple needs a trailing comma `(5,)`. Empty `{}` is always an empty **`dict`**, not a `set` (use `set()`)."
+    },
+    {
+      "id": "mcq_c3_07",
+      "chapter_id": "ch03",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Collections",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "Does modifying a list stored inside a tuple succeed?",
+      "code_snippet": "t = ([1, 2], 3)\nt[0].append(4)\nprint(t)",
+      "options": [
+        "Raises TypeError because tuples are immutable",
+        "Prints ([1, 2, 4], 3)",
+        "Prints ([1, 2], 3)",
+        "Prints [1, 2, 4, 3]"
+      ],
+      "correct_index": 1,
+      "explanation": "Tuples cannot reassign their slots (`t[0] = ...` fails), but if a slot holds a mutable object like a `list`, that object can still be mutated internally!"
+    },
+    {
+      "id": "mcq_c3_08",
+      "chapter_id": "ch03",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "range() & Loops",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What do `list(range(5, 1))` and `list(range(5, 1, -1))` produce?",
+      "code_snippet": "print(list(range(5, 1)), list(range(5, 1, -1)))",
+      "options": [
+        "[5, 4, 3, 2] [5, 4, 3, 2]",
+        "[] [5, 4, 3, 2]",
+        "[] [5, 4, 3, 2, 1]",
+        "Raises ValueError"
+      ],
+      "correct_index": 1,
+      "explanation": "Default `step` is `+1`, so `range(5, 1)` produces an empty sequence `[]`. With `step=-1`, it counts down and stops *before* `1`: `[5, 4, 3, 2]`."
+    },
+    {
+      "id": "mcq_c3_09",
+      "chapter_id": "ch03",
+      "question_type": "bug_spotting",
+      "is_gotcha": true,
+      "gotcha_tag": "Collections",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What happens when you try to use a `list` as a dictionary key or inside a `set`?",
+      "code_snippet": "d = {[1, 2]: 'value'}",
+      "options": [
+        "Works normally",
+        "Converts the list to a tuple automatically",
+        "Raises TypeError: unhashable type: 'list'",
+        "Raises KeyError"
+      ],
+      "correct_index": 2,
+      "explanation": "Dictionary keys and set elements must be **hashable** (immutable). Use a `tuple` like `(1, 2)` instead of a `list`."
+    },
+    {
+      "id": "mcq_c3_10",
+      "chapter_id": "ch03",
+      "question_type": "output_tracing",
+      "is_gotcha": true,
+      "gotcha_tag": "Collections",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What does `d.get('Z', 0)` return vs `d['Z']` when `d = {'A': 1}`?",
+      "code_snippet": "d = {'A': 1}\nprint(d.get('Z', 0))",
+      "options": [
+        "Both raise KeyError",
+        "0 (while d['Z'] raises KeyError)",
+        "None (while d['Z'] returns 0)",
+        "KeyError on get()"
+      ],
+      "correct_index": 1,
+      "explanation": "`dict.get(key, default)` safely returns `default` (`0`) when the key is missing, whereas `d['Z']` raises `KeyError`."
+    },
+    {
+      "id": "mcq_c3_11",
+      "chapter_id": "ch03",
+      "question_type": "bug_spotting",
+      "is_gotcha": true,
+      "gotcha_tag": "range() & Loops",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What happens when Python runs `range(1, 5, 0)`?",
+      "code_snippet": "list(range(1, 5, 0))",
+      "options": [
+        "Returns []",
+        "Infinite loop",
+        "Raises ValueError: range() arg 3 must not be zero",
+        "Returns [1, 1, 1, 1]"
+      ],
+      "correct_index": 2,
+      "explanation": "A step size of `0` is illegal in `range()` and immediately raises `ValueError`."
+    },
+    {
+      "id": "mcq_c4_01",
+      "chapter_id": "ch04",
+      "question_type": "conceptual",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "In ANSI/ISO 5807 flowcharts, which shape represents the **Start** and **End** of a program?",
+      "code_snippet": "",
+      "options": [
+        "Rectangle",
+        "Diamond",
+        "Oval / Pill (Terminal)",
+        "Parallelogram"
+      ],
+      "correct_index": 2,
+      "explanation": "The Terminal (oval/pill shape) marks the start and end points of a flowchart or subroutine."
+    },
+    {
+      "id": "mcq_c4_02",
+      "chapter_id": "ch04",
+      "question_type": "conceptual",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "Which flowchart symbol represents a **conditional branch (Decision)** such as `if x > 0:`?",
+      "code_snippet": "",
+      "options": [
+        "Diamond (Rhombus)",
+        "Rectangle",
+        "Hexagon",
+        "Cylinder"
+      ],
+      "correct_index": 0,
+      "explanation": "A diamond shape denotes a Yes/No or True/False decision directing control down one of two paths."
+    },
+    {
+      "id": "mcq_c4_03",
+      "chapter_id": "ch04",
+      "question_type": "conceptual",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "Which shape represents general **Input / Output** (reading data or printing results)?",
+      "code_snippet": "",
+      "options": [
+        "Inverted trapezoid",
+        "Parallelogram",
+        "Wavy-bottom rectangle",
+        "Small circle"
+      ],
+      "correct_index": 1,
+      "explanation": "A parallelogram indicates general input/output operations such as reading inputs or displaying outputs."
+    },
+    {
+      "id": "mcq_c4_04",
+      "chapter_id": "ch04",
+      "question_type": "conceptual",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What distinguishes a **Predefined Process** symbol from a regular **Process** symbol?",
+      "code_snippet": "",
+      "options": [
+        "It uses dashed lines",
+        "It is a rectangle with double vertical side bars",
+        "It is drawn as a hexagon",
+        "It has a wavy bottom edge"
+      ],
+      "correct_index": 1,
+      "explanation": "A rectangle with double vertical bars represents calling a named subroutine/function defined elsewhere."
+    },
+    {
+      "id": "mcq_c4_05",
+      "chapter_id": "ch04",
+      "question_type": "conceptual",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "How do you link a flowchart to a continuation on a **different page**?",
+      "code_snippet": "",
+      "options": [
+        "On-page Connector (small circle)",
+        "Off-page Connector (pentagon / home plate)",
+        "Annotation box",
+        "Cylinder"
+      ],
+      "correct_index": 1,
+      "explanation": "A pentagon-shaped Off-page Connector links flow to another page, while a small circle connects points on the same page."
+    },
+    {
+      "id": "mcq_c4_06",
+      "chapter_id": "ch04",
+      "question_type": "conceptual",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "Which symbol represents **Preparation / Initialization** (e.g., initializing loop counters or switches)?",
+      "code_snippet": "",
+      "options": [
+        "Elongated hexagon",
+        "Inverted trapezoid",
+        "Diamond",
+        "Rectangle with wavy bottom"
+      ],
+      "correct_index": 0,
+      "explanation": "The elongated hexagon represents setup or initialization steps before main processing begins."
+    },
+    {
+      "id": "mcq_c4_07",
+      "chapter_id": "ch04",
+      "question_type": "conceptual",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "Which shape represents a **Data File or Database**?",
+      "code_snippet": "",
+      "options": [
+        "Wavy-bottom rectangle",
+        "Cylinder",
+        "Sloped-top quadrilateral",
+        "Parallelogram"
+      ],
+      "correct_index": 1,
+      "explanation": "A cylinder symbolizes a disk/database storing data."
+    },
+    {
+      "id": "mcq_c4_08",
+      "chapter_id": "ch04",
+      "question_type": "conceptual",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "Which shape specifically represents **Manual Input** (such as typing on a keyboard)?",
+      "code_snippet": "",
+      "options": [
+        "Sloped-top quadrilateral",
+        "Inverted trapezoid",
+        "Small circle",
+        "Oval"
+      ],
+      "correct_index": 0,
+      "explanation": "The Manual Input symbol is a quadrilateral whose top edge slopes up from left to right (like a side view of a keyboard). The inverted trapezoid is Manual Operation."
+    },
+    {
+      "id": "mcq_c5_01",
+      "chapter_id": "ch05",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "NumPy Views & Broadcasting",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What does `a` contain after modifying the slice `s`?",
+      "code_snippet": "import numpy as np\na = np.array([10, 20, 30, 40])\ns = a[1:3]\ns[0] = 99\nprint(a.tolist())",
+      "options": [
+        "[10, 20, 30, 40]",
+        "[10, 99, 30, 40]",
+        "[99, 20, 30, 40]",
+        "Raises ValueError"
+      ],
+      "correct_index": 1,
+      "explanation": "Unlike Python lists, **NumPy slices are views** sharing the same memory! Modifying `s[0]` modifies `a[1]`. Use `a[1:3].copy()` for an independent copy."
+    },
+    {
+      "id": "mcq_c5_02",
+      "chapter_id": "ch05",
+      "question_type": "output_tracing",
+      "is_gotcha": true,
+      "gotcha_tag": "NumPy Views & Broadcasting",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "Compare `np.arange(0, 10, 2)` and `np.linspace(0, 10, 5)`:",
+      "code_snippet": "import numpy as np\nprint(np.arange(0, 10, 2)[-1], np.linspace(0, 10, 5)[-1])",
+      "options": [
+        "10 10.0",
+        "8 10.0",
+        "8 8.0",
+        "10 8.0"
+      ],
+      "correct_index": 1,
+      "explanation": "`np.arange` **excludes** the stop value (`8` is last), whereas `np.linspace` **includes** the stop value by default (`10.0` is last)."
+    },
+    {
+      "id": "mcq_c5_03",
+      "chapter_id": "ch05",
+      "question_type": "conceptual",
+      "is_gotcha": true,
+      "gotcha_tag": "NumPy Views & Broadcasting",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "For two 2×2 NumPy arrays `A` and `B`, what is the difference between `A * B` and `A @ B`?",
+      "code_snippet": "A = np.array([[1, 2], [3, 4]])\nB = np.array([[2, 0], [1, 2]])",
+      "options": [
+        "No difference",
+        "A * B is element-wise; A @ B is matrix multiplication",
+        "A * B is matrix multiplication; A @ B is element-wise",
+        "A @ B raises SyntaxError"
+      ],
+      "correct_index": 1,
+      "explanation": "In NumPy, `*` always multiplies element-by-element; `@` (or `np.dot`) performs matrix multiplication."
+    },
+    {
+      "id": "mcq_c5_04",
+      "chapter_id": "ch05",
+      "question_type": "output_tracing",
+      "is_gotcha": true,
+      "gotcha_tag": "NumPy Views & Broadcasting",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What is printed when you assign `3.9` into an integer NumPy array?",
+      "code_snippet": "import numpy as np\na = np.array([1, 2, 3])\na[0] = 3.9\nprint(a[0], a.dtype)",
+      "options": [
+        "3.9 float64",
+        "4 int64",
+        "3 int64",
+        "Raises TypeError"
+      ],
+      "correct_index": 2,
+      "explanation": "NumPy arrays have a fixed `dtype`. Assigning a float to an integer array **silently truncates** it toward zero (`3.9` → `3`)."
+    },
+    {
+      "id": "mcq_c5_05",
+      "chapter_id": "ch05",
+      "question_type": "bug_spotting",
+      "is_gotcha": true,
+      "gotcha_tag": "NumPy Views & Broadcasting",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "Why does `a[(a > 0) and (a < 5)]` fail on a NumPy array?",
+      "code_snippet": "import numpy as np\na = np.array([-1, 2, 6])\na[(a > 0) and (a < 5)]",
+      "options": [
+        "and cannot determine truth value of an array — use &",
+        "Negative numbers are disallowed in indexing",
+        "Must use list() around a",
+        "Returns [2] with no error"
+      ],
+      "correct_index": 0,
+      "explanation": "Python's `and`/`or` expect scalar booleans. Element-wise array masks require bitwise operators **`&`**, **`|`**, **`~`** with parentheses: `a[(a > 0) & (a < 5)]`."
+    },
+    {
+      "id": "mcq_c5_06",
+      "chapter_id": "ch05",
+      "question_type": "output_tracing",
+      "is_gotcha": true,
+      "gotcha_tag": "NumPy Views & Broadcasting",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What are the shapes of `m[:, 2]` and `m[:, 2:3]` for a 3×3 array `m`?",
+      "code_snippet": "import numpy as np\nm = np.arange(9).reshape(3, 3)\nprint(m[:, 2].shape, m[:, 2:3].shape)",
+      "options": [
+        "(3,) (3,)",
+        "(3, 1) (3, 1)",
+        "(3,) (3, 1)",
+        "(1, 3) (3, 1)"
+      ],
+      "correct_index": 2,
+      "explanation": "Indexing a column with a single integer `2` collapses that axis to 1D `(3,)`. Slicing `2:3` preserves 2D shape `(3, 1)`."
+    },
+    {
+      "id": "mcq_c5_07",
+      "chapter_id": "ch05",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What does `np.linspace(0, 29, 9)` create? (UEH NumPy Exercise 1)",
+      "code_snippet": "import numpy as np\nx = np.linspace(0, 29, 9)\nprint(len(x), x[-1])",
+      "options": [
+        "8 numbers ending at 29",
+        "9 evenly spaced numbers including 0 and 29",
+        "9 integers from 0 to 28",
+        "Raises ValueError"
+      ],
+      "correct_index": 1,
+      "explanation": "`np.linspace(0, 29, 9)` generates exactly 9 evenly spaced floats starting at `0.0` and including `29.0`."
+    },
+    {
+      "id": "mcq_c5_08",
+      "chapter_id": "ch05",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "Which NumPy expression negates all elements of `c` that are NOT divisible by 3? (UEH Exercise 3c)",
+      "code_snippet": "import numpy as np\nc = np.arange(2, 50, 5)",
+      "options": [
+        "c[c % 3 == 0] *= -1",
+        "c[c % 3 != 0] *= -1",
+        "c = -c if c % 3 != 0",
+        "c.negate(3)"
+      ],
+      "correct_index": 1,
+      "explanation": "Boolean mask indexing `c[c % 3 != 0] *= -1` multiplies every element not divisible by 3 by `-1` in place."
+    },
+    {
+      "id": "mcq_c6_01",
+      "chapter_id": "ch06",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What is the value of `c` after executing this code? (UEH Review Q48)",
+      "code_snippet": "def A(a, b=1):\n    if a == b:\n        return a ** b\n    else:\n        return b ** a\nc = A(1, 2)\nd = A(c)\nprint(c)",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "All are wrong"
+      ],
+      "correct_index": 1,
+      "explanation": "In `A(1, 2)`, `a=1 != b=2`, so it returns `b**a = 2**1 = 2`."
+    },
+    {
+      "id": "mcq_c6_02",
+      "chapter_id": "ch06",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "Continuing from UEH Review Q48, what is the value of `d`? (UEH Review Q49)",
+      "code_snippet": "def A(a, b=1):\n    if a == b:\n        return a ** b\n    else:\n        return b ** a\nc = A(1, 2)\nd = A(c)\nprint(d)",
+      "options": [
+        "2",
+        "4",
+        "Raises an error",
+        "All are wrong (result is 1)"
+      ],
+      "correct_index": 3,
+      "explanation": "`c` is `2`. Calling `A(2)` uses default `b=1`. Since `2 != 1`, it returns `b**a = 1**2 = 1`, so 'All are wrong'!"
+    },
+    {
+      "id": "mcq_c6_03",
+      "chapter_id": "ch06",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Scope & Functions",
+      "difficulty": "hard",
+      "source": "pdf_original",
+      "prompt": "What happens when this code runs?",
+      "code_snippet": "x = 10\ndef f():\n    print(x)\n    x = 20\nf()",
+      "options": [
+        "Prints 10",
+        "Prints 20",
+        "Raises UnboundLocalError",
+        "Prints None"
+      ],
+      "correct_index": 2,
+      "explanation": "Because `x = 20` appears inside `f()`, Python treats `x` as a **local** variable throughout `f()`. Reading `x` before its local assignment raises `UnboundLocalError`!"
+    },
+    {
+      "id": "mcq_c6_04",
+      "chapter_id": "ch06",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Scope & Functions",
+      "difficulty": "hard",
+      "source": "pdf_original",
+      "prompt": "What does the second call print? (Mutable default argument trap)",
+      "code_snippet": "def add(x, buf=[]):\n    buf.append(x)\n    return buf\nadd(1)\nprint(add(2))",
+      "options": [
+        "[2]",
+        "[1, 2]",
+        "Raises TypeError",
+        "None"
+      ],
+      "correct_index": 1,
+      "explanation": "Default argument values are evaluated **once** at function definition time. The same list `buf` is reused across calls! Always use `buf=None` and initialize inside the body."
+    },
+    {
+      "id": "mcq_c6_05",
+      "chapter_id": "ch06",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Scope & Functions",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What does `val` equal after calling `greet()`?",
+      "code_snippet": "def greet():\n    print('Hi')\nval = greet()\nprint(val)",
+      "options": [
+        "Hi\\nHi",
+        "Hi\\nNone",
+        "Hi\\n''",
+        "Raises TypeError"
+      ],
+      "correct_index": 1,
+      "explanation": "A function without an explicit `return` statement always implicitly returns `None`."
+    },
+    {
+      "id": "mcq_c6_06",
+      "chapter_id": "ch06",
+      "question_type": "bug_spotting",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "Which function call causes a `SyntaxError`?",
+      "code_snippet": "def info(name, age): return (name, age)",
+      "options": [
+        "info('An', 20)",
+        "info(age=20, name='An')",
+        "info('An', age=20)",
+        "info(name='An', 20)"
+      ],
+      "correct_index": 3,
+      "explanation": "Positional arguments cannot follow keyword arguments in Python (`SyntaxError: positional argument follows keyword argument`)."
+    },
+    {
+      "id": "mcq_c6_07",
+      "chapter_id": "ch06",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What does `f(4)` return?",
+      "code_snippet": "f = lambda x: x * 2 + 1\nprint(f(4))",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "Raises NameError"
+      ],
+      "correct_index": 1,
+      "explanation": "`lambda` creates a single-expression anonymous function: `4 * 2 + 1 = 9`."
+    },
+    {
+      "id": "mcq_c6_08",
+      "chapter_id": "ch06",
+      "question_type": "conceptual",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What does the built-in `abs()` function do? (UEH Review Q11)",
+      "code_snippet": "abs(-7)",
+      "options": [
+        "Square root",
+        "Absolute value",
+        "Factorial",
+        "Rounding"
+      ],
+      "correct_index": 1,
+      "explanation": "`abs(x)` returns the absolute value (magnitude) of `x`, so `abs(-7)` returns `7`."
+    },
+    {
+      "id": "mcq_c6_09",
+      "chapter_id": "ch06",
+      "question_type": "conceptual",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What does `math.factorial(n)` compute? (UEH Review Q12)",
+      "code_snippet": "import math\nmath.factorial(4)",
+      "options": [
+        "Square root",
+        "Absolute value",
+        "Factorial (n!)",
+        "Natural log"
+      ],
+      "correct_index": 2,
+      "explanation": "`math.factorial(4)` computes `4! = 4 × 3 × 2 × 1 = 24`. Passing a negative integer or float raises `ValueError`."
+    },
+    {
+      "id": "mcq_c7_01",
+      "chapter_id": "ch07",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What does this `if/elif/else` block print?",
+      "code_snippet": "score = 75\nif score >= 90:\n    print('A')\nelif score >= 70:\n    print('B')\nelif score >= 60:\n    print('C')\nelse:\n    print('D')",
+      "options": [
+        "A",
+        "B",
+        "B and C",
+        "C"
+      ],
+      "correct_index": 1,
+      "explanation": "`if/elif/else` executes only the **first** matching branch (`score >= 70` → `'B'`) and skips the rest."
+    },
+    {
+      "id": "mcq_c7_02",
+      "chapter_id": "ch07",
+      "question_type": "bug_spotting",
+      "is_gotcha": true,
+      "gotcha_tag": "Conditionals",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What bug exists in this grading function when `score = 95`?",
+      "code_snippet": "def grade(score):\n    if score >= 60:\n        return 'D'\n    elif score >= 90:\n        return 'A'\n    return 'F'",
+      "options": [
+        "SyntaxError on elif",
+        "Returns 'D' instead of 'A' because >= 60 matches first",
+        "Returns 'F'",
+        "Raises TypeError"
+      ],
+      "correct_index": 1,
+      "explanation": "Always order `elif` thresholds from **most specific / highest** to lowest. Because `95 >= 60` is `True`, the `>= 90` branch is unreachable!"
+    },
+    {
+      "id": "mcq_c7_03",
+      "chapter_id": "ch07",
+      "question_type": "output_tracing",
+      "is_gotcha": true,
+      "gotcha_tag": "Conditionals",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "How do Python's truthy/falsy rules evaluate this list?",
+      "code_snippet": "items = [[], [0], '', ' ', 0]\nprint([bool(x) for x in items])",
+      "options": [
+        "[False, False, False, False, False]",
+        "[False, True, False, True, False]",
+        "[False, True, False, False, False]",
+        "[True, True, False, True, False]"
+      ],
+      "correct_index": 1,
+      "explanation": "Non-empty containers like `[0]` and non-empty strings like `' '` (a single space!) are **Truthy** in Python."
+    },
+    {
+      "id": "mcq_c7_04",
+      "chapter_id": "ch07",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What does this ternary expression evaluate to?",
+      "code_snippet": "a, b = 7, 12\nprint(a if a > b else b)",
+      "options": [
+        "7",
+        "12",
+        "True",
+        "SyntaxError"
+      ],
+      "correct_index": 1,
+      "explanation": "Python's ternary syntax is `<true_val> if <cond> else <false_val>`. Since `7 > 12` is `False`, it returns `b` (`12`)."
+    },
+    {
+      "id": "mcq_c7_05",
+      "chapter_id": "ch07",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Conditionals",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What is the result of `my_nuke_alarm(10, 20, 15)` if the alarm triggers when any two sensors differ by **strictly more than** 10?",
+      "code_snippet": "s1, s2, s3 = 10, 20, 15\nprint(abs(s1 - s2), abs(s1 - s2) > 10)",
+      "options": [
+        "'alarm!'",
+        "'normal'",
+        "Raises ValueError",
+        "None"
+      ],
+      "correct_index": 1,
+      "explanation": "`|10 - 20| = 10`. Because the threshold is *strictly more than* 10 (`> 10`), `10` is NOT an alarm — output is `'normal'`."
+    },
+    {
+      "id": "mcq_c7_06",
+      "chapter_id": "ch07",
+      "question_type": "output_tracing",
+      "is_gotcha": true,
+      "gotcha_tag": "Conditionals",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What is the difference between two `if` statements vs `if/elif` here?",
+      "code_snippet": "x = 12\nout = ''\nif x % 2 == 0: out += 'A'\nif x % 3 == 0: out += 'B'\nprint(out)",
+      "options": [
+        "A",
+        "B",
+        "AB",
+        "''"
+      ],
+      "correct_index": 2,
+      "explanation": "Because both are independent `if` statements (not `elif`), both execute and concatenate `'AB'`."
+    },
+    {
+      "id": "mcq_c7_07",
+      "chapter_id": "ch07",
+      "question_type": "edge_case_trap",
+      "is_gotcha": true,
+      "gotcha_tag": "Conditionals",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What does Python print for `1 == True` and `1 is True`?",
+      "code_snippet": "print(1 == True, 1 is True)",
+      "options": [
+        "True True",
+        "True False",
+        "False False",
+        "False True"
+      ],
+      "correct_index": 1,
+      "explanation": "`==` checks value equality (`bool` subclasses `int`, so `1 == True` is `True`). `is` checks object identity in memory — `1` and `True` are different objects (`False`)."
+    },
+    {
+      "id": "mcq_c7_08",
+      "chapter_id": "ch07",
+      "question_type": "bug_spotting",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "Which line checks whether `x` is between 0 and 100 inclusive in Python?",
+      "code_snippet": "",
+      "options": [
+        "if 0 <= x <= 100:",
+        "if 0 <= x and <= 100:",
+        "if x in (0, 100):",
+        "if 0 =< x =< 100:"
+      ],
+      "correct_index": 0,
+      "explanation": "Python supports chained comparisons `0 <= x <= 100`, meaning `(0 <= x) and (x <= 100)`."
+    },
+    {
+      "id": "mcq_c8_01",
+      "chapter_id": "ch08",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What are `n` and `i` when this loop finishes? (UEH Review Q20–21)",
+      "code_snippet": "i = 0\nn = 0\nwhile i < 3:\n    n = n + 1\n    i = i + 1\nprint(n, i)",
+      "options": [
+        "2 2",
+        "3 2",
+        "3 3",
+        "4 3"
+      ],
+      "correct_index": 2,
+      "explanation": "Loop runs for `i = 0, 1, 2` (3 times), leaving `n = 3` and `i = 3` (which breaks the `i < 3` condition)."
+    },
+    {
+      "id": "mcq_c8_02",
+      "chapter_id": "ch08",
+      "question_type": "output_tracing",
+      "is_gotcha": true,
+      "gotcha_tag": "range() & Loops",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "What are `n` and `i` after the loop ends? (UEH Review Q22–23)",
+      "code_snippet": "A = [1, 2, 3, 3, 2, 1]\nn = 1\nfor i in A:\n    n = n + 1\nprint(n, i)",
+      "options": [
+        "6 1",
+        "7 1",
+        "6 3",
+        "Raises NameError"
+      ],
+      "correct_index": 1,
+      "explanation": "`n` starts at `1` and increments 6 times → `7`. In Python, loop variable `i` remains in scope and holds the last element `1`!"
+    },
+    {
+      "id": "mcq_c8_03",
+      "chapter_id": "ch08",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "Trace `n` and `a` after this `while` loop ends. (UEH Review Q24–25)",
+      "code_snippet": "i = n = a = 0\nwhile i < 5:\n    n = n + 1\n    if i % 2 != 0:\n        a = a + 1\n        i = i + 1\n    else:\n        i = i + 2\nprint(n, a)",
+      "options": [
+        "2 1",
+        "3 0",
+        "3 1",
+        "5 2"
+      ],
+      "correct_index": 1,
+      "explanation": "`i` starts even (`0`) → `n=1, i=2` → `n=2, i=4` → `n=3, i=6` (stops). The `if` branch never runs, so `n=3, a=0`."
+    },
+    {
+      "id": "mcq_c8_04",
+      "chapter_id": "ch08",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What are `n` and `S` when `break` exits the loop? (UEH Review Q26–27)",
+      "code_snippet": "A = [1, 4, 2, 4, 7]\nn = S = 0\nfor i in range(0, 4):\n    n = n + 1\n    S = S + A[i]\n    if S > 10:\n        break\nprint(n, S)",
+      "options": [
+        "3 7",
+        "4 11",
+        "3 11",
+        "4 18"
+      ],
+      "correct_index": 1,
+      "explanation": "`i=0`: n=1, S=1; `i=1`: n=2, S=5; `i=2`: n=3, S=7; `i=3`: n=4, S=11 > 10 → `break`! Final: `n=4, S=11`."
+    },
+    {
+      "id": "mcq_c8_05",
+      "chapter_id": "ch08",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What are `n`, `m`, and `S` in this nested loop? (UEH Review Q28–30)",
+      "code_snippet": "A = [[1, 4, 2], [5, 7, 1]]\nn = m = 0\nS = A[0][0]\nfor x in A:\n    n = n + 1\n    for j in x:\n        m = m + n\n        if j > S:\n            S = j\nprint(n, m, S)",
+      "options": [
+        "2 6 7",
+        "2 9 7",
+        "2 9 5",
+        "3 9 7"
+      ],
+      "correct_index": 1,
+      "explanation": "Row 1 (`n=1`): `m` adds `1+1+1=3`. Row 2 (`n=2`): `m` adds `2+2+2=6`, so `m=9`. Max element `S=7`, `n=2`."
+    },
+    {
+      "id": "mcq_c8_06",
+      "chapter_id": "ch08",
+      "question_type": "output_tracing",
+      "is_gotcha": true,
+      "gotcha_tag": "range() & Loops",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What are `x` and `y`? (Watch `range(0, len(S)-1)`!) (UEH Review Q32–33)",
+      "code_snippet": "S = \"kiem tra\"\nx = 0\ny = 0\nfor i in range(0, len(S) - 1):\n    if S[i] == \" \":\n        x = x + 1\n    else:\n        y = y + x\nprint(x, y)",
+      "options": [
+        "1 2",
+        "1 3",
+        "2 4",
+        "All are wrong"
+      ],
+      "correct_index": 0,
+      "explanation": "`len(S) = 8`, so `range(0, 7)` iterates indices `0..6` (`'k','i','e','m',' ','t','r'`). At `' '` (`i=4`), `x=1`. For `'t'` and `'r'`, `y` increases by `1` twice → `x=1, y=2`."
+    },
+    {
+      "id": "mcq_c8_07",
+      "chapter_id": "ch08",
+      "question_type": "output_tracing",
+      "is_gotcha": true,
+      "gotcha_tag": "range() & Loops",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "Trace the inner `while` loop carefully! What is printed? (UEH Review Q34–35)",
+      "code_snippet": "i = 0\nx = 2\nn = 0\nwhile i < 3:\n    while x >= 0:\n        n = n + 1\n        print(x, end='_')\n        x = x - 1\n    i = i + 1\nprint('n=' + str(n))",
+      "options": [
+        "2_1_0_2_1_0_2_1_0_n=9",
+        "2_1_0_n=3",
+        "0_1_2_n=3",
+        "Infinite loop"
+      ],
+      "correct_index": 1,
+      "explanation": "`x` is **never reset** inside the outer loop! When `i=0`, `x` goes `2→1→0→-1` (`n=3`). For `i=1` and `i=2`, `x >= 0` is already `False`, so the inner loop is skipped!"
+    },
+    {
+      "id": "mcq_c8_08",
+      "chapter_id": "ch08",
+      "question_type": "output_tracing",
+      "is_gotcha": true,
+      "gotcha_tag": "Division & Math",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "Watch `-1 % 2` in Python! What does this print? (UEH Review Q38–39)",
+      "code_snippet": "M = [-1, 9, 6]\nS = 0\nfor i in M:\n    if i % 2 == 1:\n        S = S + i\n        print(S, end='_')\n    else:\n        S = S - i\n        print(S, end='_')",
+      "options": [
+        "1_10_4_",
+        "-1_8_2_",
+        "1_-8_-2_",
+        "All are wrong"
+      ],
+      "correct_index": 1,
+      "explanation": "In Python, **`-1 % 2 == 1` is `True`**! So `i=-1`: `S = 0 + (-1) = -1`; `i=9`: `S = -1 + 9 = 8`; `i=6`: `S = 8 - 6 = 2` → `-1_8_2_`."
+    },
+    {
+      "id": "mcq_c8_09",
+      "chapter_id": "ch08",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What does `M` print after running this snippet? (UEH Review Q43–45)",
+      "code_snippet": "M = [2, 5, 2, 1, 6]\na = M[0]\nfor i in range(0, len(M) - 1):\n    if M[i] > a:\n        M[i] = a\n        a = M[len(M) - i]\n    else:\n        print(M[i], end='_')\nprint('M2=' + str(M[2]), 'M4=' + str(M[4]))",
+      "options": [
+        "2_2_1_M2=2 M4=6",
+        "4_2_M2=6 M4=1",
+        "2_1_M2=2 M4=6",
+        "Raises IndexError"
+      ],
+      "correct_index": 0,
+      "explanation": "`i=0`: 2>2 False, print `2_`. `i=1`: 5>2 True, `M[1]=2`, `a=M[5-1]=M[4]=6`! `i=2`: 2>6 False, print `2_`. `i=3`: 1>6 False, print `1_`. So `2_2_1_`, `M[2]=2`, `M[4]=6`."
+    },
+    {
+      "id": "mcq_c8_10",
+      "chapter_id": "ch08",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "prompt": "How many times does the loop body execute, and what does it print? (UEH Review Q36–37)",
+      "code_snippet": "i = 5\nn = 0\nwhile i > 0:\n    n = n + 1\n    if i % 2 == 1:\n        i = i - 1\n    else:\n        print(i, end='_')\n        i = i - 2\nprint('n=' + str(n))",
+      "options": [
+        "4_2_n=3",
+        "3_1_n=3",
+        "2_4_n=4",
+        "4_2_n=4"
+      ],
+      "correct_index": 0,
+      "explanation": "`i=5` (odd) → `n=1, i=4`; `i=4` (even) → `n=2`, prints `4_`, `i=2`; `i=2` (even) → `n=3`, prints `2_`, `i=0` (stops)."
+    },
+    {
+      "id": "mcq_c8_11",
+      "chapter_id": "ch08",
+      "question_type": "bug_spotting",
+      "is_gotcha": true,
+      "gotcha_tag": "range() & Loops",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What bug occurs when running this `while` loop with `continue`?",
+      "code_snippet": "i = 0\nwhile i < 5:\n    if i == 2:\n        continue\n    print(i)\n    i += 1",
+      "options": [
+        "Skips 2 and finishes normally",
+        "Infinite loop once i reaches 2",
+        "Prints 0, 1, 2, 3, 4",
+        "Raises SyntaxError"
+      ],
+      "correct_index": 1,
+      "explanation": "When `i == 2`, `continue` jumps back to `while i < 5` **before** `i += 1` executes, so `i` stays `2` forever!"
+    },
+    {
+      "id": "mcq_c8_12",
+      "chapter_id": "ch08",
+      "question_type": "output_tracing",
+      "is_gotcha": true,
+      "gotcha_tag": "range() & Loops",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "When does the `else:` block attached to a `for` loop run?",
+      "code_snippet": "for x in [1, 2, 3]:\n    if x == 2:\n        break\nelse:\n    print('done')",
+      "options": [
+        "Prints 'done' always",
+        "Prints 'done' only when break is NOT executed",
+        "Prints 'done' only when break IS executed",
+        "SyntaxError"
+      ],
+      "correct_index": 1,
+      "explanation": "A loop's `else` runs **only if the loop finished normally without encountering `break`**. Here `break` runs at `x==2`, so nothing is printed."
+    },
+    {
+      "id": "mcq_c8_13",
+      "chapter_id": "ch08",
+      "question_type": "output_tracing",
+      "is_gotcha": false,
+      "gotcha_tag": "",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "prompt": "What is printed by the diagonal after running this matrix loop? (UEH Review Q40–42)",
+      "code_snippet": "M = [[-1, 4, 2], [4, 2, 7], [1, 5, 4]]\nfor i in range(0, 3):\n    for j in range(0, 3):\n        if M[i][j] > M[j][i]:\n            M[i][j] = M[j][i]\n    print(M[i][i], end='_')",
+      "options": [
+        "4_2_",
+        "-1_2_4_",
+        "5_4_2_-1_",
+        "All are wrong"
+      ],
+      "correct_index": 1,
+      "explanation": "When `i == j`, `M[i][j] > M[j][i]` is never true, so diagonal elements remain `-1`, `2`, `4` → `-1_2_4_`."
+    }
+  ],
+  "coding_problems": [
+    {
+      "id": "code_ch01_ball_motion",
+      "chapter_id": "ch01",
+      "title": "Vertical Ball Motion (UEH P18)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "ball_motion",
+      "description_md": "Write a function `ball_motion(h0, v0, t)` that computes a vertically thrown ball's height `h` and velocity `v` at time `t` seconds using `g = 9.8` m/s²:\n\n- `h = h0 + v0 * t - 0.5 * g * t**2`\n- `v = v0 - g * t`\n\nReturn a tuple `(h, v)`.",
+      "starter_code": "def ball_motion(h0, v0, t):\n    g = 9.8\n    # Compute h and v, then return (h, v)\n    pass\n",
+      "reference_solution": "def ball_motion(h0, v0, t):\n    g = 9.8\n    h = h0 + v0 * t - 0.5 * g * (t ** 2)\n    v = v0 - g * t\n    return (h, v)\n",
+      "hints": [
+        "Use `0.5 * g * (t ** 2)` for the quadratic term (remember `**` is exponentiation in Python, not `^`).",
+        "Return both values as a tuple: `return (h, v)`."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            1.6,
+            14.2,
+            0.5
+          ],
+          "expected": [
+            7.475,
+            9.3
+          ],
+          "label": "PDF t=0.5s"
+        },
+        {
+          "args": [
+            1.6,
+            14.2,
+            2.0
+          ],
+          "expected": [
+            10.4,
+            -5.4
+          ],
+          "label": "PDF t=2.0s"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected": [
+            0.0,
+            0.0
+          ],
+          "label": "All zeros"
+        },
+        {
+          "args": [
+            10.0,
+            20.0,
+            0.0
+          ],
+          "expected": [
+            10.0,
+            20.0
+          ],
+          "label": "t = 0"
+        },
+        {
+          "args": [
+            5.5,
+            9.8,
+            1.0
+          ],
+          "expected": [
+            10.4,
+            0.0
+          ],
+          "label": "Apex velocity zero"
+        },
+        {
+          "args": [
+            2.0,
+            15.0,
+            3.5
+          ],
+          "expected": [
+            -5.525,
+            -19.3
+          ],
+          "label": "Negative height/vel"
+        },
+        {
+          "args": [
+            100.0,
+            0.0,
+            2.5
+          ],
+          "expected": [
+            69.375,
+            -24.5
+          ],
+          "label": "Drop from rest"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    cases = []\n    for _ in range(count):\n        h0 = round(rng.uniform(0, 50), 2)\n        v0 = round(rng.uniform(0, 30), 2)\n        t = round(rng.uniform(0.1, 6.0), 2)\n        cases.append({'args': [h0, v0, t]})\n    return cases\n"
+    },
+    {
+      "id": "code_ch01_math_formula",
+      "chapter_id": "ch01",
+      "title": "Velocity Formula with math.sqrt (UEH P19)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "compute_math_formula",
+      "description_md": "Write a function `compute_math_formula(v0, a, z)` that evaluates:\n\n`V = v0 * (1 - z / sqrt(a**2 + z**2))`\n\nReturn `V` as a float. (In the UEH slides: `v0 = 10`, `a = 2.5`, and `z = 4 + 1/3`, `8 + 2/3`, `13`.)",
+      "starter_code": "import math\n\ndef compute_math_formula(v0, a, z):\n    pass\n",
+      "reference_solution": "import math\n\ndef compute_math_formula(v0, a, z):\n    return v0 * (1 - z / math.sqrt(a ** 2 + z ** 2))\n",
+      "hints": [
+        "Make sure `a ** 2 + z ** 2` is inside `math.sqrt(...)`.",
+        "Keep parentheses around `(1 - z / math.sqrt(a ** 2 + z ** 2))` before multiplying by `v0`."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            10,
+            2.5,
+            4.333333333333333
+          ],
+          "expected": 1.338144139513996,
+          "label": "PDF z = 4 1/3"
+        },
+        {
+          "args": [
+            10,
+            2.5,
+            13
+          ],
+          "expected": 0.17993553019352682,
+          "label": "PDF z = 13"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            10,
+            2.5,
+            8.666666666666666
+          ],
+          "expected": 0.39176408819105335,
+          "label": "PDF z = 8 2/3"
+        },
+        {
+          "args": [
+            10,
+            3.0,
+            0.0
+          ],
+          "expected": 10.0,
+          "label": "z = 0"
+        },
+        {
+          "args": [
+            10,
+            3.0,
+            4.0
+          ],
+          "expected": 1.9999999999999996,
+          "label": "3-4-5 triangle"
+        },
+        {
+          "args": [
+            5,
+            3.0,
+            -4.0
+          ],
+          "expected": 9.0,
+          "label": "Negative z"
+        },
+        {
+          "args": [
+            0,
+            2.0,
+            5.0
+          ],
+          "expected": 0.0,
+          "label": "v0 = 0"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    return [{'args': [round(rng.uniform(1, 30), 2), round(rng.uniform(0.5, 15), 2), round(rng.uniform(-20, 20), 2)]} for _ in range(count)]\n"
+    },
+    {
+      "id": "code_ch02_safe_slice",
+      "chapter_id": "ch02",
+      "title": "Safe Slicing & Substring Inspector",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "safe_slice_info",
+      "description_md": "Practice Python's **out-of-bounds slicing behavior** (e.g., `a[0:100]` when `a` has only 2 characters!).\n\nWrite `safe_slice_info(s, start, end)` returning a dictionary with:\n- `'slice'`: `s[start:end]` (do NOT raise an error if `start`/`end` are out of bounds)\n- `'reversed'`: `s[::-1]`\n- `'length'`: `len(s)`\n- `'safe_char'`: `s[start]` if `-len(s) <= start < len(s)` else `None`",
+      "starter_code": "def safe_slice_info(s, start, end):\n    pass\n",
+      "reference_solution": "def safe_slice_info(s, start, end):\n    safe_char = s[start] if -len(s) <= start < len(s) else None\n    return {\n        'slice': s[start:end],\n        'reversed': s[::-1],\n        'length': len(s),\n        'safe_char': safe_char,\n    }\n",
+      "hints": [
+        "Slicing `s[start:end]` never raises `IndexError`, even for `start=0, end=100`.",
+        "Direct indexing `s[start]` DOES raise `IndexError` out of bounds — guard it with `-len(s) <= start < len(s)`."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            "hi",
+            0,
+            100
+          ],
+          "expected": {
+            "slice": "hi",
+            "reversed": "ih",
+            "length": 2,
+            "safe_char": "h"
+          },
+          "label": "Out-of-bounds end slice"
+        },
+        {
+          "args": [
+            "hi",
+            10,
+            50
+          ],
+          "expected": {
+            "slice": "",
+            "reversed": "ih",
+            "length": 2,
+            "safe_char": null
+          },
+          "label": "Start past end"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            "",
+            0,
+            10
+          ],
+          "expected": {
+            "slice": "",
+            "reversed": "",
+            "length": 0,
+            "safe_char": null
+          },
+          "label": "Empty string"
+        },
+        {
+          "args": [
+            "Python",
+            -2,
+            100
+          ],
+          "expected": {
+            "slice": "on",
+            "reversed": "nohtyP",
+            "length": 6,
+            "safe_char": "o"
+          },
+          "label": "Negative valid start"
+        },
+        {
+          "args": [
+            "Python",
+            -10,
+            3
+          ],
+          "expected": {
+            "slice": "Pyt",
+            "reversed": "nohtyP",
+            "length": 6,
+            "safe_char": null
+          },
+          "label": "Negative OOB start"
+        },
+        {
+          "args": [
+            "abcdef",
+            4,
+            2
+          ],
+          "expected": {
+            "slice": "",
+            "reversed": "fedcba",
+            "length": 6,
+            "safe_char": "e"
+          },
+          "label": "start > end"
+        },
+        {
+          "args": [
+            "a",
+            0,
+            1
+          ],
+          "expected": {
+            "slice": "a",
+            "reversed": "a",
+            "length": 1,
+            "safe_char": "a"
+          },
+          "label": "Single char"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    alphabet = 'abcdefXYZ012 '\n    cases = []\n    for _ in range(count):\n        n = rng.randint(0, 12)\n        s = ''.join(rng.choice(alphabet) for _ in range(n))\n        start = rng.randint(-15, 20)\n        end = rng.randint(-15, 30)\n        cases.append({'args': [s, start, end]})\n    return cases\n"
+    },
+    {
+      "id": "code_ch02_last_word",
+      "chapter_id": "ch02",
+      "title": "Extract Clean Last Word (UEH P37)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "extract_last_word",
+      "description_md": "Inspired by the UEH string exercise: *extract `'great'` from `'Python is great!'`*.\n\nWrite `extract_last_word(sentence)` that strips leading/trailing whitespace and trailing punctuation (`!?.:,;`), and returns the last word (or `''` if no words remain).",
+      "starter_code": "def extract_last_word(sentence):\n    pass\n",
+      "reference_solution": "def extract_last_word(sentence):\n    parts = sentence.strip().split()\n    if not parts:\n        return ''\n    return parts[-1].strip('!?.:,;')\n",
+      "hints": [
+        "Call `.split()` with no arguments to split on any whitespace and ignore extra spaces.",
+        "Strip punctuation characters from `parts[-1]` with `.strip('!?.:,;')` (remember to guard empty lists!)."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            "Python is great!"
+          ],
+          "expected": "great",
+          "label": "UEH slide example"
+        },
+        {
+          "args": [
+            "   hello   world??  "
+          ],
+          "expected": "world",
+          "label": "Extra spaces & punctuation"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            ""
+          ],
+          "expected": "",
+          "label": "Empty string"
+        },
+        {
+          "args": [
+            "   "
+          ],
+          "expected": "",
+          "label": "Whitespace only"
+        },
+        {
+          "args": [
+            "UEH"
+          ],
+          "expected": "UEH",
+          "label": "Single word"
+        },
+        {
+          "args": [
+            "Wait..."
+          ],
+          "expected": "Wait",
+          "label": "Multiple trailing dots"
+        },
+        {
+          "args": [
+            "one, two; three:"
+          ],
+          "expected": "three",
+          "label": "Colon trailing"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    words = ['code', 'python', 'loop', 'ueh', 'data', 'slice', 'array', 'study']\n    puncts = ['', '!', '?', '.', '...', ';', ':,']\n    cases = []\n    for _ in range(count):\n        w = [rng.choice(words) for _ in range(rng.randint(1, 5))]\n        s = (' ' * rng.randint(0, 2)) + (' ' * rng.randint(1, 2)).join(w) + rng.choice(puncts)\n        cases.append({'args': [s]})\n    return cases\n"
+    },
+    {
+      "id": "code_ch03_transform_list",
+      "chapter_id": "ch03",
+      "title": "Insert, Append & Sort List (UEH P64 Q1–Q2)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "transform_list",
+      "description_md": "Write `transform_list(nums, insert_val, append_val)` that:\n1. Makes a **copy** of `nums` (do NOT mutate the caller's list!).\n2. Inserts `insert_val` at index `1` using `.insert(1, insert_val)`.\n3. Appends `append_val` to the end using `.append(append_val)`.\n4. Sorts the list in ascending order and returns it (watch out for `.sort()` returning `None`!).",
+      "starter_code": "def transform_list(nums, insert_val, append_val):\n    pass\n",
+      "reference_solution": "def transform_list(nums, insert_val, append_val):\n    result = list(nums)\n    result.insert(1, insert_val)\n    result.append(append_val)\n    result.sort()\n    return result\n",
+      "hints": [
+        "Copy the input list first with `result = list(nums)` or `nums.copy()`.",
+        "Call `result.sort()` on its own line, then `return result` (never `return result.sort()`!)."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            [
+              1,
+              8,
+              9,
+              15
+            ],
+            2,
+            4
+          ],
+          "expected": [
+            1,
+            2,
+            4,
+            8,
+            9,
+            15
+          ],
+          "label": "UEH slide example"
+        },
+        {
+          "args": [
+            [],
+            5,
+            2
+          ],
+          "expected": [
+            2,
+            5
+          ],
+          "label": "Empty list input"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            [
+              10
+            ],
+            -3,
+            0
+          ],
+          "expected": [
+            -3,
+            0,
+            10
+          ],
+          "label": "Single element"
+        },
+        {
+          "args": [
+            [
+              5,
+              5,
+              5
+            ],
+            5,
+            5
+          ],
+          "expected": [
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "label": "All duplicates"
+        },
+        {
+          "args": [
+            [
+              -1,
+              -10,
+              3
+            ],
+            -5,
+            -20
+          ],
+          "expected": [
+            -20,
+            -10,
+            -5,
+            -1,
+            3
+          ],
+          "label": "Negatives"
+        },
+        {
+          "args": [
+            [
+              3.5,
+              1.2
+            ],
+            2.0,
+            0.5
+          ],
+          "expected": [
+            0.5,
+            1.2,
+            2.0,
+            3.5
+          ],
+          "label": "Floats"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    return [{'args': [[rng.randint(-50, 50) for _ in range(rng.randint(0, 8))], rng.randint(-50, 50), rng.randint(-50, 50)]} for _ in range(count)]\n"
+    },
+    {
+      "id": "code_ch03_set_ops",
+      "chapter_id": "ch03",
+      "title": "Set Operations Report (UEH P64 Q6–Q7)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "set_ops_report",
+      "description_md": "Write `set_ops_report(seq_a, seq_b)` that converts both input sequences into sets and returns a dictionary with **sorted lists**:\n- `'union'`: elements in `set_a` or `set_b`\n- `'intersection'`: elements in both\n- `'difference'`: elements in `set_a` but NOT in `set_b`",
+      "starter_code": "def set_ops_report(seq_a, seq_b):\n    pass\n",
+      "reference_solution": "def set_ops_report(seq_a, seq_b):\n    set_a = set(seq_a)\n    set_b = set(seq_b)\n    return {\n        'union': sorted(set_a | set_b),\n        'intersection': sorted(set_a & set_b),\n        'difference': sorted(set_a - set_b),\n    }\n",
+      "hints": [
+        "Remember `set()` removes duplicates from any list or tuple.",
+        "Use `|`, `&`, `-` (or `.union()`, `.intersection()`, `.difference()`), then wrap each in `sorted(...)`."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            [
+              2,
+              3,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": {
+            "union": [
+              1,
+              2,
+              3
+            ],
+            "intersection": [
+              2,
+              3
+            ],
+            "difference": []
+          },
+          "label": "UEH slide example"
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "expected": {
+            "union": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "intersection": [
+              2
+            ],
+            "difference": [
+              1,
+              4
+            ]
+          },
+          "label": "Partial overlap"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            [],
+            []
+          ],
+          "expected": {
+            "union": [],
+            "intersection": [],
+            "difference": []
+          },
+          "label": "Both empty"
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "expected": {
+            "union": [
+              1,
+              2
+            ],
+            "intersection": [],
+            "difference": [
+              1
+            ]
+          },
+          "label": "Disjoint sets"
+        },
+        {
+          "args": [
+            [],
+            [
+              5,
+              3
+            ]
+          ],
+          "expected": {
+            "union": [
+              3,
+              5
+            ],
+            "intersection": [],
+            "difference": []
+          },
+          "label": "Left empty"
+        },
+        {
+          "args": [
+            [
+              -5,
+              0,
+              5
+            ],
+            [
+              0,
+              -10
+            ]
+          ],
+          "expected": {
+            "union": [
+              -10,
+              -5,
+              0,
+              5
+            ],
+            "intersection": [
+              0
+            ],
+            "difference": [
+              -5,
+              5
+            ]
+          },
+          "label": "Negative integers"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    return [{'args': [[rng.randint(-10, 10) for _ in range(rng.randint(0, 8))], [rng.randint(-10, 10) for _ in range(rng.randint(0, 8))]]} for _ in range(count)]\n"
+    },
+    {
+      "id": "code_ch03_dict_lookup",
+      "chapter_id": "ch03",
+      "title": "Build Dictionary & Check Key (UEH P65 Q8–Q9)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "lookup_dict_keys",
+      "description_md": "Write `lookup_dict_keys(pairs, target_key)` that converts a list of `[key, value]` pairs into a dictionary and returns a tuple `(keys_list, exists, value)`:\n- `keys_list`: `list(d.keys())` in insertion order\n- `exists`: `True` if `target_key in d`, else `False`\n- `value`: `d.get(target_key)` (`None` if missing — never raise `KeyError`!)",
+      "starter_code": "def lookup_dict_keys(pairs, target_key):\n    pass\n",
+      "reference_solution": "def lookup_dict_keys(pairs, target_key):\n    d = dict(pairs)\n    return (list(d.keys()), target_key in d, d.get(target_key))\n",
+      "hints": [
+        "`dict(pairs)` converts a list of 2-element pairs directly into a dict.",
+        "Use `target_key in d` and `d.get(target_key)` instead of `d[target_key]`."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            [
+              [
+                "A",
+                "a"
+              ],
+              [
+                "B",
+                "b"
+              ],
+              [
+                "C",
+                "c"
+              ]
+            ],
+            "B"
+          ],
+          "expected": [
+            [
+              "A",
+              "B",
+              "C"
+            ],
+            true,
+            "b"
+          ],
+          "label": "UEH slide key found"
+        },
+        {
+          "args": [
+            [
+              [
+                "A",
+                "a"
+              ],
+              [
+                "B",
+                "b"
+              ]
+            ],
+            "Z"
+          ],
+          "expected": [
+            [
+              "A",
+              "B"
+            ],
+            false,
+            null
+          ],
+          "label": "Missing key"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            [],
+            "A"
+          ],
+          "expected": [
+            [],
+            false,
+            null
+          ],
+          "label": "Empty pairs"
+        },
+        {
+          "args": [
+            [
+              [
+                "A",
+                null
+              ]
+            ],
+            "A"
+          ],
+          "expected": [
+            [
+              "A"
+            ],
+            true,
+            null
+          ],
+          "label": "Key exists with None value"
+        },
+        {
+          "args": [
+            [
+              [
+                "k",
+                1
+              ],
+              [
+                "k",
+                2
+              ]
+            ],
+            "k"
+          ],
+          "expected": [
+            [
+              "k"
+            ],
+            true,
+            2
+          ],
+          "label": "Duplicate key overwrites"
+        },
+        {
+          "args": [
+            [
+              [
+                "x",
+                0
+              ],
+              [
+                "y",
+                5
+              ]
+            ],
+            "x"
+          ],
+          "expected": [
+            [
+              "x",
+              "y"
+            ],
+            true,
+            0
+          ],
+          "label": "Falsy value 0"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    keys = ['A', 'B', 'C', 'D', 'E', 'F', 'G']\n    cases = []\n    for _ in range(count):\n        chosen = rng.sample(keys, rng.randint(0, 5))\n        pairs = [[k, rng.randint(0, 100)] for k in chosen]\n        cases.append({'args': [pairs, rng.choice(keys)]})\n    return cases\n"
+    },
+    {
+      "id": "code_ch05_checker_board",
+      "chapter_id": "ch05",
+      "title": "Checkerboard Matrix my_checker_board(n) (UEH P143)",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "runner_type": "numpy_function",
+      "entry_point": "my_checker_board",
+      "description_md": "Write `my_checker_board(n)` returning an `n × n` NumPy array of integers (`0` and `1`) forming a checkerboard where the upper-left element `m[0, 0]` is **always `1`**. Assume `n` is a strictly positive integer.\n\nExample for `n = 5`:\n```\n[[1, 0, 1, 0, 1],\n [0, 1, 0, 1, 0],\n [1, 0, 1, 0, 1],\n [0, 1, 0, 1, 0],\n [1, 0, 1, 0, 1]]\n```",
+      "starter_code": "import numpy as np\n\ndef my_checker_board(n):\n    pass\n",
+      "reference_solution": "import numpy as np\n\ndef my_checker_board(n):\n    m = np.zeros((n, n), dtype=int)\n    m[0::2, 0::2] = 1\n    m[1::2, 1::2] = 1\n    return m\n",
+      "hints": [
+        "Start with `m = np.zeros((n, n), dtype=int)`.",
+        "Set even rows & even columns (`m[0::2, 0::2] = 1`) and odd rows & odd columns (`m[1::2, 1::2] = 1`)."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            1
+          ],
+          "expected": {
+            "__ndarray__": [
+              [
+                1
+              ]
+            ],
+            "dtype": "int64"
+          },
+          "label": "n = 1"
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": {
+            "__ndarray__": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "dtype": "int64"
+          },
+          "label": "n = 3"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            2
+          ],
+          "expected": {
+            "__ndarray__": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "dtype": "int64"
+          },
+          "label": "n = 2"
+        },
+        {
+          "args": [
+            4
+          ],
+          "expected": {
+            "__ndarray__": [
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1
+              ]
+            ],
+            "dtype": "int64"
+          },
+          "label": "n = 4"
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": {
+            "__ndarray__": [
+              [
+                1,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                1,
+                0,
+                1
+              ]
+            ],
+            "dtype": "int64"
+          },
+          "label": "n = 5"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    return [{'args': [rng.randint(1, 12)]} for _ in range(count)]\n"
+    },
+    {
+      "id": "code_ch05_within_tolerance",
+      "chapter_id": "ch05",
+      "title": "Indices Within Tolerance my_within_tolerance (UEH P144)",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "runner_type": "numpy_function",
+      "entry_point": "my_within_tolerance",
+      "description_md": "Write `my_within_tolerance(A, a, tol)` where `A` is a 1D NumPy array or list of floats, `a` and `tol` are floats. Return a 1D NumPy array (or list) of **indices** in `A` such that `abs(A[i] - a) < tol` (strictly less than `tol`).",
+      "starter_code": "import numpy as np\n\ndef my_within_tolerance(A, a, tol):\n    pass\n",
+      "reference_solution": "import numpy as np\n\ndef my_within_tolerance(A, a, tol):\n    arr = np.asarray(A, dtype=float)\n    return np.where(np.abs(arr - a) < tol)[0]\n",
+      "hints": [
+        "Convert `A` using `np.asarray(A, dtype=float)` so both Python lists and NumPy arrays work.",
+        "`np.where(np.abs(arr - a) < tol)[0]` returns the matching index array."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            1.5,
+            0.75
+          ],
+          "expected": {
+            "__ndarray__": [
+              1,
+              2
+            ],
+            "dtype": "int64"
+          },
+          "label": "UEH example 1"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                0.46,
+                0.48,
+                0.5,
+                0.52,
+                0.54
+              ],
+              "dtype": "float64"
+            },
+            0.5,
+            0.03
+          ],
+          "expected": {
+            "__ndarray__": [
+              1,
+              2,
+              3
+            ],
+            "dtype": "int64"
+          },
+          "label": "Boundary check"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                1.0,
+                2.0,
+                3.0
+              ],
+              "dtype": "float64"
+            },
+            10.0,
+            0.5
+          ],
+          "expected": {
+            "__ndarray__": [],
+            "dtype": "int64"
+          },
+          "label": "No matches"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                1.0,
+                2.0,
+                3.0
+              ],
+              "dtype": "float64"
+            },
+            2.0,
+            1.0
+          ],
+          "expected": {
+            "__ndarray__": [
+              1
+            ],
+            "dtype": "int64"
+          },
+          "label": "Strict inequality excludes endpoints"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                5.0
+              ],
+              "dtype": "float64"
+            },
+            5.0,
+            0.0
+          ],
+          "expected": {
+            "__ndarray__": [],
+            "dtype": "int64"
+          },
+          "label": "tol = 0"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                -2.0,
+                -1.0,
+                0.0,
+                1.0
+              ],
+              "dtype": "float64"
+            },
+            -1.0,
+            1.5
+          ],
+          "expected": {
+            "__ndarray__": [
+              0,
+              1,
+              2
+            ],
+            "dtype": "int64"
+          },
+          "label": "Negatives"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    cases = []\n    for _ in range(count):\n        arr = [round(rng.uniform(-10, 10), 2) for _ in range(rng.randint(3, 15))]\n        a = round(rng.uniform(-5, 5), 2)\n        tol = round(rng.uniform(0.5, 5.0), 2)\n        cases.append({'args': [{'__ndarray__': arr, 'dtype': 'float64'}, a, tol]})\n    return cases\n"
+    },
+    {
+      "id": "code_ch05_bounding_array",
+      "chapter_id": "ch05",
+      "title": "Clamp Values bounding_array(A, top, bottom) (UEH P144)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "numpy_function",
+      "entry_point": "bounding_array",
+      "description_md": "Write `bounding_array(A, top, bottom)` where `A` is a 1D NumPy array and `top >= bottom`:\n- Values where `bottom < A < top` stay unchanged.\n- Values where `A <= bottom` become `bottom`.\n- Values where `A >= top` become `top`.\n\nDo NOT mutate the caller's array `A`.",
+      "starter_code": "import numpy as np\n\ndef bounding_array(A, top, bottom):\n    pass\n",
+      "reference_solution": "import numpy as np\n\ndef bounding_array(A, top, bottom):\n    return np.clip(np.asarray(A, dtype=float), bottom, top)\n",
+      "hints": [
+        "`np.clip(A, bottom, top)` clamps every element cleanly — notice the parameter order is `(A, bottom, top)`, NOT `(A, top, bottom)`!",
+        "Alternatively copy `A` and use boolean masks `out[out <= bottom] = bottom` and `out[out >= top] = top`."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                -5,
+                -4,
+                -3,
+                -2,
+                -1,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "dtype": "int64"
+            },
+            3,
+            -3
+          ],
+          "expected": {
+            "__ndarray__": [
+              -3.0,
+              -3.0,
+              -3.0,
+              -2.0,
+              -1.0,
+              0.0,
+              1.0,
+              2.0,
+              3.0,
+              3.0,
+              3.0
+            ],
+            "dtype": "float64"
+          },
+          "label": "UEH slide example"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                0,
+                0,
+                0
+              ],
+              "dtype": "int64"
+            },
+            5,
+            -5
+          ],
+          "expected": {
+            "__ndarray__": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dtype": "float64"
+          },
+          "label": "All inside"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                -100,
+                100
+              ],
+              "dtype": "int64"
+            },
+            1,
+            -1
+          ],
+          "expected": {
+            "__ndarray__": [
+              -1.0,
+              1.0
+            ],
+            "dtype": "float64"
+          },
+          "label": "All clamped"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                2,
+                2,
+                2
+              ],
+              "dtype": "int64"
+            },
+            2,
+            2
+          ],
+          "expected": {
+            "__ndarray__": [
+              2.0,
+              2.0,
+              2.0
+            ],
+            "dtype": "float64"
+          },
+          "label": "top == bottom"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [],
+              "dtype": "float64"
+            },
+            5,
+            -5
+          ],
+          "expected": {
+            "__ndarray__": [],
+            "dtype": "float64"
+          },
+          "label": "Empty array"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    cases = []\n    for _ in range(count):\n        bottom = round(rng.uniform(-10, 0), 1)\n        top = round(rng.uniform(0, 10), 1)\n        arr = [round(rng.uniform(-15, 15), 2) for _ in range(rng.randint(1, 12))]\n        cases.append({'args': [{'__ndarray__': arr, 'dtype': 'float64'}, top, bottom]})\n    return cases\n"
+    },
+    {
+      "id": "code_ch05_split_matrix",
+      "chapter_id": "ch05",
+      "title": "Split Matrix Vertically my_split_matrix(m) (UEH P145)",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "runner_type": "numpy_function",
+      "entry_point": "my_split_matrix",
+      "description_md": "Write `my_split_matrix(m)` taking a 2D NumPy matrix `m` with at least 2 columns, returning `[m1, m2]` where `m1` is the left half and `m2` is the right half. If `m` has an **odd** number of columns, the middle column goes into **`m1`**.\n\n*Note*: Keep both `m1` and `m2` as **2D NumPy arrays** via slicing (`m[:, :mid]` and `m[:, mid:]`).",
+      "starter_code": "import numpy as np\n\ndef my_split_matrix(m):\n    pass\n",
+      "reference_solution": "import numpy as np\n\ndef my_split_matrix(m):\n    cols = m.shape[1]\n    mid = (cols + 1) // 2\n    return [m[:, :mid].copy(), m[:, mid:].copy()]\n",
+      "hints": [
+        "For an odd column count like `3`, `(3 + 1) // 2 = 2`, giving columns `0, 1` to `m1` and column `2` to `m2`.",
+        "For an even count like `4`, `(4 + 1) // 2 = 2`, splitting evenly 2 and 2."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  7,
+                  8,
+                  9
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "expected": [
+            {
+              "__ndarray__": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  7,
+                  8
+                ]
+              ],
+              "dtype": "int64"
+            },
+            {
+              "__ndarray__": [
+                [
+                  3
+                ],
+                [
+                  6
+                ],
+                [
+                  9
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "label": "3x3 odd cols"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "expected": [
+            {
+              "__ndarray__": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "dtype": "int64"
+            },
+            {
+              "__ndarray__": [
+                [
+                  3,
+                  4
+                ],
+                [
+                  7,
+                  8
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "label": "2x4 even cols"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                [
+                  10,
+                  20
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "expected": [
+            {
+              "__ndarray__": [
+                [
+                  10
+                ]
+              ],
+              "dtype": "int64"
+            },
+            {
+              "__ndarray__": [
+                [
+                  20
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "label": "1x2 minimal"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "expected": [
+            {
+              "__ndarray__": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "dtype": "int64"
+            },
+            {
+              "__ndarray__": [
+                [
+                  4,
+                  5
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "label": "1x5 odd"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "expected": [
+            {
+              "__ndarray__": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "dtype": "int64"
+            },
+            {
+              "__ndarray__": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "label": "3x5 odd"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    cases = []\n    for _ in range(count):\n        r = rng.randint(1, 6)\n        c = rng.randint(2, 7)\n        mat = [[rng.randint(-20, 20) for _ in range(c)] for _ in range(r)]\n        cases.append({'args': [{'__ndarray__': mat, 'dtype': 'int64'}]})\n    return cases\n"
+    },
+    {
+      "id": "code_ch05_negate_non_mult3",
+      "chapter_id": "ch05",
+      "title": "Negate Non-Multiples of 3 (UEH P75 3c)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "numpy_function",
+      "entry_point": "negate_non_multiples_of_3",
+      "description_md": "Write `negate_non_multiples_of_3(arr)` that returns a **new** NumPy array where every element NOT divisible by `3` is negated (multiplied by `-1`), while multiples of `3` remain unchanged.",
+      "starter_code": "import numpy as np\n\ndef negate_non_multiples_of_3(arr):\n    pass\n",
+      "reference_solution": "import numpy as np\n\ndef negate_non_multiples_of_3(arr):\n    out = np.array(arr, copy=True)\n    out[out % 3 != 0] *= -1\n    return out\n",
+      "hints": [
+        "Copy `arr` first so you don't mutate the caller's view!",
+        "Use boolean masking: `out[out % 3 != 0] *= -1`."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                2,
+                7,
+                12,
+                17,
+                22,
+                27,
+                32,
+                37,
+                42,
+                47
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "expected": {
+            "__ndarray__": [
+              -2,
+              -7,
+              12,
+              -17,
+              -22,
+              27,
+              -32,
+              -37,
+              42,
+              -47
+            ],
+            "dtype": "int64"
+          },
+          "label": "UEH arange(2,50,5)"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                0,
+                3,
+                6,
+                9
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "expected": {
+            "__ndarray__": [
+              0,
+              3,
+              6,
+              9
+            ],
+            "dtype": "int64"
+          },
+          "label": "All multiples of 3"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                1,
+                2,
+                4,
+                5
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "expected": {
+            "__ndarray__": [
+              -1,
+              -2,
+              -4,
+              -5
+            ],
+            "dtype": "int64"
+          },
+          "label": "None divisible by 3"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                -3,
+                -2,
+                -1,
+                0,
+                1
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "expected": {
+            "__ndarray__": [
+              -3,
+              2,
+              1,
+              0,
+              -1
+            ],
+            "dtype": "int64"
+          },
+          "label": "Negatives and zero"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [],
+              "dtype": "float64"
+            }
+          ],
+          "expected": {
+            "__ndarray__": [],
+            "dtype": "int64"
+          },
+          "label": "Empty array"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    return [{'args': [{'__ndarray__': [rng.randint(-40, 40) for _ in range(rng.randint(1, 12))], 'dtype': 'int64'}]} for _ in range(count)]\n"
+    },
+    {
+      "id": "code_ch05_trig_odd_even",
+      "chapter_id": "ch05",
+      "title": "Matrix Trig Odd/Even my_trig_odd_even(m) (UEH P152)",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "runner_type": "numpy_function",
+      "entry_point": "my_trig_odd_even",
+      "description_md": "Write `my_trig_odd_even(m)` where `m` is a 2D NumPy matrix of integers, returning a float array `q` of the same shape where:\n- `q[i, j] = sin(m[i, j])` if `m[i, j]` is **even**\n- `q[i, j] = cos(m[i, j])` if `m[i, j]` is **odd**",
+      "starter_code": "import numpy as np\n\ndef my_trig_odd_even(m):\n    pass\n",
+      "reference_solution": "import numpy as np\n\ndef my_trig_odd_even(m):\n    arr = np.asarray(m)\n    return np.where(arr % 2 == 0, np.sin(arr), np.cos(arr))\n",
+      "hints": [
+        "`np.where(condition, value_if_true, value_if_false)` works cleanly on 2D arrays.",
+        "Remember `arr % 2 == 0` is `True` for even numbers including `0`."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "expected": {
+            "__ndarray__": [
+              [
+                0.0,
+                0.5403023058681398
+              ],
+              [
+                0.9092974268256817,
+                -0.9899924966004454
+              ]
+            ],
+            "dtype": "float64"
+          },
+          "label": "2x2 mixed"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                [
+                  2,
+                  4,
+                  6
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "expected": {
+            "__ndarray__": [
+              [
+                0.9092974268256817,
+                -0.7568024953079282,
+                -0.27941549819892586
+              ]
+            ],
+            "dtype": "float64"
+          },
+          "label": "All even"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                [
+                  1
+                ],
+                [
+                  3
+                ],
+                [
+                  5
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "expected": {
+            "__ndarray__": [
+              [
+                0.5403023058681398
+              ],
+              [
+                -0.9899924966004454
+              ],
+              [
+                0.28366218546322625
+              ]
+            ],
+            "dtype": "float64"
+          },
+          "label": "All odd column"
+        },
+        {
+          "args": [
+            {
+              "__ndarray__": [
+                [
+                  -2,
+                  -1
+                ]
+              ],
+              "dtype": "int64"
+            }
+          ],
+          "expected": {
+            "__ndarray__": [
+              [
+                -0.9092974268256817,
+                0.5403023058681398
+              ]
+            ],
+            "dtype": "float64"
+          },
+          "label": "Negative ints"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    cases = []\n    for _ in range(count):\n        r, c = rng.randint(1, 5), rng.randint(1, 5)\n        mat = [[rng.randint(1, 20) for _ in range(c)] for _ in range(r)]\n        cases.append({'args': [{'__ndarray__': mat, 'dtype': 'int64'}]})\n    return cases\n"
+    },
+    {
+      "id": "code_ch06_make_size10",
+      "chapter_id": "ch06",
+      "title": "Normalize List to Size 10 my_make_size10(x) (UEH P150)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "my_make_size10",
+      "description_md": "Write `my_make_size10(x)` where `x` is a list of numbers:\n- If `x` has **more than 10** elements, return the first 10 elements.\n- If `x` has **fewer than 10** elements, pad `x` with zeros (`0`) at the end until length is 10.\n- Do NOT mutate the caller's list.",
+      "starter_code": "def my_make_size10(x):\n    pass\n",
+      "reference_solution": "def my_make_size10(x):\n    out = list(x)[:10]\n    return out + [0] * (10 - len(out))\n",
+      "hints": [
+        "Slicing `list(x)[:10]` safely truncates longer lists and copies shorter ones.",
+        "Append `[0] * (10 - len(out))` to pad up to exactly 10 elements."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "label": "Pad short list"
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "label": "Truncate long list"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "label": "Empty list"
+        },
+        {
+          "args": [
+            [
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          ],
+          "expected": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "label": "Exactly 10"
+        },
+        {
+          "args": [
+            [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "label": "Length 11"
+        },
+        {
+          "args": [
+            [
+              -1,
+              0,
+              1
+            ]
+          ],
+          "expected": [
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "label": "Negatives"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    return [{'args': [[rng.randint(-10, 10) for _ in range(rng.randint(0, 18))]]} for _ in range(count)]\n"
+    },
+    {
+      "id": "code_ch06_sort_students",
+      "chapter_id": "ch06",
+      "title": "Sort Students with lambda Key (UEH P123)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "sort_students_by_score",
+      "description_md": "Write `sort_students_by_score(records)` taking a list of dicts like `[{'Name': 'An', 'Score': '85'}, ...]`. Note that `'Score'` may be a **string** (like from `csv.DictReader`!) or an int. Sort descending by numeric score (tie-break alphabetically by `'Name'` ascending) and return a list of `(Name, int_score)` tuples.",
+      "starter_code": "def sort_students_by_score(records):\n    pass\n",
+      "reference_solution": "def sort_students_by_score(records):\n    ranked = sorted(records, key=lambda r: (-int(r['Score']), r['Name']))\n    return [(r['Name'], int(r['Score'])) for r in ranked]\n",
+      "hints": [
+        "Cast `r['Score']` with `int(...)` so `'100'` ranks higher than `'95'`!",
+        "Use a tuple sort key `lambda r: (-int(r['Score']), r['Name'])` to sort score descending and name ascending."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            [
+              {
+                "Name": "An",
+                "Score": "85"
+              },
+              {
+                "Name": "Binh",
+                "Score": "100"
+              },
+              {
+                "Name": "Chi",
+                "Score": "90"
+              }
+            ]
+          ],
+          "expected": [
+            [
+              "Binh",
+              100
+            ],
+            [
+              "Chi",
+              90
+            ],
+            [
+              "An",
+              85
+            ]
+          ],
+          "label": "Numeric vs string sort trap"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": [],
+          "label": "Empty list"
+        },
+        {
+          "args": [
+            [
+              {
+                "Name": "Zed",
+                "Score": "80"
+              },
+              {
+                "Name": "An",
+                "Score": "80"
+              }
+            ]
+          ],
+          "expected": [
+            [
+              "An",
+              80
+            ],
+            [
+              "Zed",
+              80
+            ]
+          ],
+          "label": "Tie-break by name"
+        },
+        {
+          "args": [
+            [
+              {
+                "Name": "Solo",
+                "Score": "0"
+              }
+            ]
+          ],
+          "expected": [
+            [
+              "Solo",
+              0
+            ]
+          ],
+          "label": "Zero score"
+        },
+        {
+          "args": [
+            [
+              {
+                "Name": "A",
+                "Score": "9"
+              },
+              {
+                "Name": "B",
+                "Score": "10"
+              }
+            ]
+          ],
+          "expected": [
+            [
+              "B",
+              10
+            ],
+            [
+              "A",
+              9
+            ]
+          ],
+          "label": "9 vs 10 string trap"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    names = ['An', 'Binh', 'Chi', 'Dung', 'Em', 'Gia', 'Hoa', 'Khanh']\n    cases = []\n    for _ in range(count):\n        chosen = rng.sample(names, rng.randint(1, 6))\n        recs = [{'Name': nm, 'Score': str(rng.randint(0, 100))} for nm in chosen]\n        cases.append({'args': [recs]})\n    return cases\n"
+    },
+    {
+      "id": "code_ch07_triangle",
+      "chapter_id": "ch07",
+      "title": "Triangle Classifier (stdin/stdout, UEH P95)",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "runner_type": "stdin_stdout",
+      "entry_point": "",
+      "description_md": "Read three floats `a`, `b`, `c` from stdin (one per line) and print the triangle type:\n- Not a valid triangle (`a<=0`, `b<=0`, `c<=0`, or fails triangle inequality): `Not a triangle`\n- All 3 sides equal: `Equilateral`\n- Right triangle (check `abs(x**2 + y**2 - z**2) < 1e-6` on sorted sides): `Right`\n- Two equal sides: `Isosceles`\n- Otherwise: `Scalene`",
+      "starter_code": "a = float(input())\nb = float(input())\nc = float(input())\n# Classify and print exact label\n",
+      "reference_solution": "a = float(input())\nb = float(input())\nc = float(input())\nx, y, z = sorted([a, b, c])\nif x <= 0 or x + y <= z:\n    print('Not a triangle')\nelif x == y == z:\n    print('Equilateral')\nelif abs(x * x + y * y - z * z) < 1e-6:\n    print('Right')\nelif x == y or y == z:\n    print('Isosceles')\nelse:\n    print('Scalene')\n",
+      "hints": [
+        "Sorting `x, y, z = sorted([a, b, c])` simplifies both the triangle inequality (`x + y > z`) and Pythagoras (`x*x + y*y ≈ z*z`).",
+        "Use `abs(x*x + y*y - z*z) < 1e-6` for floating-point right triangles."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "stdin": "3\n4\n5\n",
+          "expected_stdout": "Right",
+          "label": "3-4-5 right triangle"
+        },
+        {
+          "stdin": "1\n2\n3\n",
+          "expected_stdout": "Not a triangle",
+          "label": "Collinear degenerate"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "stdin": "5\n5\n5\n",
+          "expected_stdout": "Equilateral",
+          "label": "Equilateral"
+        },
+        {
+          "stdin": "5\n5\n8\n",
+          "expected_stdout": "Isosceles",
+          "label": "Isosceles"
+        },
+        {
+          "stdin": "4\n6\n7\n",
+          "expected_stdout": "Scalene",
+          "label": "Scalene"
+        },
+        {
+          "stdin": "0\n4\n5\n",
+          "expected_stdout": "Not a triangle",
+          "label": "Zero side"
+        },
+        {
+          "stdin": "-3\n4\n5\n",
+          "expected_stdout": "Not a triangle",
+          "label": "Negative side"
+        },
+        {
+          "stdin": "13\n5\n12\n",
+          "expected_stdout": "Right",
+          "label": "Unsorted right triangle"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    cases = []\n    for i in range(count):\n        if i % 3 == 0:\n            k = rng.randint(1, 6)\n            sides = [3*k, 4*k, 5*k]\n            rng.shuffle(sides)\n        else:\n            sides = [rng.randint(-1, 15) for _ in range(3)]\n        cases.append({'stdin': '\\n'.join(str(v) for v in sides) + '\\n'})\n    return cases\n"
+    },
+    {
+      "id": "code_ch07_calculator",
+      "chapter_id": "ch07",
+      "title": "Simple Calculator (stdin/stdout, UEH P96/P147)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "stdin_stdout",
+      "entry_point": "",
+      "description_md": "Read three lines from stdin: float `a`, float `b`, and operator `op` (`+`, `-`, `*`, `/`, or `**`).\n- If `op == '/'` and `b == 0`, print `Cannot divide by 0`.\n- Otherwise print the numeric result.",
+      "starter_code": "a = float(input())\nb = float(input())\nop = input().strip()\n",
+      "reference_solution": "a = float(input())\nb = float(input())\nop = input().strip()\nif op == '+':\n    print(a + b)\nelif op == '-':\n    print(a - b)\nelif op == '*':\n    print(a * b)\nelif op == '/':\n    if b == 0:\n        print('Cannot divide by 0')\n    else:\n        print(a / b)\nelif op == '**':\n    print(a ** b)\nelse:\n    print('Invalid operator')\n",
+      "hints": [
+        "Call `.strip()` on the operator line so trailing whitespace doesn't break equality checks.",
+        "Always check `b == 0` before dividing `a / b`."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "stdin": "10\n4\n+\n",
+          "expected_stdout": "14.0",
+          "label": "Addition"
+        },
+        {
+          "stdin": "10\n0\n/\n",
+          "expected_stdout": "Cannot divide by 0",
+          "label": "Divide by zero"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "stdin": "9\n3\n-\n",
+          "expected_stdout": "6.0",
+          "label": "Subtraction"
+        },
+        {
+          "stdin": "2.5\n4\n*\n",
+          "expected_stdout": "10.0",
+          "label": "Multiplication"
+        },
+        {
+          "stdin": "7\n2\n/\n",
+          "expected_stdout": "3.5",
+          "label": "Division"
+        },
+        {
+          "stdin": "2\n5\n**\n",
+          "expected_stdout": "32.0",
+          "label": "Exponentiation"
+        },
+        {
+          "stdin": "5\n0\n**\n",
+          "expected_stdout": "1.0",
+          "label": "Power of zero"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    ops = ['+', '-', '*', '/', '**']\n    cases = []\n    for _ in range(count):\n        op = rng.choice(ops)\n        a = round(rng.uniform(-10, 10), 1)\n        b = rng.randint(0, 5) if op == '**' else (0 if rng.random() < 0.2 else round(rng.uniform(-10, 10), 1))\n        cases.append({'stdin': f'{a}\\n{b}\\n{op}\\n'})\n    return cases\n"
+    },
+    {
+      "id": "code_ch07_letter_grader",
+      "chapter_id": "ch07",
+      "title": "Letter Grader my_letter_grader(percent) (UEH P147)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "my_letter_grader",
+      "description_md": "Write `my_letter_grader(percent)` returning:\n`>=97`: `'A+'`, `>=93`: `'A'`, `>=90`: `'A-'`, `>=87`: `'B+'`, `>=83`: `'B'`, `>=80`: `'B-'`, `>=77`: `'C+'`, `>=73`: `'C'`, `>=70`: `'C-'`, `>=67`: `'D+'`, `>=63`: `'D'`, `>=60`: `'D-'`, `<60`: `'F'`.",
+      "starter_code": "def my_letter_grader(percent):\n    pass\n",
+      "reference_solution": "def my_letter_grader(percent):\n    cutoffs = [(97,'A+'),(93,'A'),(90,'A-'),(87,'B+'),(83,'B'),(80,'B-'),\n               (77,'C+'),(73,'C'),(70,'C-'),(67,'D+'),(63,'D'),(60,'D-')]\n    for limit, letter in cutoffs:\n        if percent >= limit:\n            return letter\n    return 'F'\n",
+      "hints": [
+        "Check thresholds strictly from highest (`97`) down to lowest (`60`).",
+        "Values exactly on a boundary (like `90` or `60`) belong to the higher grade (`>=`)."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            97
+          ],
+          "expected": "A+",
+          "label": "Boundary A+"
+        },
+        {
+          "args": [
+            85
+          ],
+          "expected": "B",
+          "label": "Mid B"
+        },
+        {
+          "args": [
+            59.9
+          ],
+          "expected": "F",
+          "label": "Just below D-"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            100
+          ],
+          "expected": "A+",
+          "label": "100%"
+        },
+        {
+          "args": [
+            93
+          ],
+          "expected": "A",
+          "label": "Boundary A"
+        },
+        {
+          "args": [
+            90
+          ],
+          "expected": "A-",
+          "label": "Boundary A-"
+        },
+        {
+          "args": [
+            87
+          ],
+          "expected": "B+",
+          "label": "Boundary B+"
+        },
+        {
+          "args": [
+            77
+          ],
+          "expected": "C+",
+          "label": "Boundary C+"
+        },
+        {
+          "args": [
+            60
+          ],
+          "expected": "D-",
+          "label": "Boundary D-"
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": "F",
+          "label": "Zero"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    return [{'args': [round(rng.uniform(45, 100), 1)]} for _ in range(count)]\n"
+    },
+    {
+      "id": "code_ch07_nuke_alarm",
+      "chapter_id": "ch07",
+      "title": "Reactor Sensor Alarm my_nuke_alarm (UEH P148)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "my_nuke_alarm",
+      "description_md": "Write `my_nuke_alarm(s1, s2, s3)` where `s1, s2, s3` are temperature readings. Return `'alarm!'` if **any two** readings disagree by **strictly more than** `10` degrees, and `'normal'` otherwise.",
+      "starter_code": "def my_nuke_alarm(s1, s2, s3):\n    pass\n",
+      "reference_solution": "def my_nuke_alarm(s1, s2, s3):\n    if abs(s1 - s2) > 10 or abs(s1 - s3) > 10 or abs(s2 - s3) > 10:\n        return 'alarm!'\n    return 'normal'\n",
+      "hints": [
+        "Checking `max(s1, s2, s3) - min(s1, s2, s3) > 10` is equivalent to checking all 3 pairwise `abs()` differences.",
+        "Remember strictly greater than `10` (`>`), NOT `>=`!"
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            94,
+            96,
+            90
+          ],
+          "expected": "normal",
+          "label": "Max diff 6"
+        },
+        {
+          "args": [
+            94,
+            96,
+            80
+          ],
+          "expected": "alarm!",
+          "label": "Diff 16"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            100,
+            110,
+            105
+          ],
+          "expected": "normal",
+          "label": "Exact diff 10"
+        },
+        {
+          "args": [
+            100,
+            110.1,
+            105
+          ],
+          "expected": "alarm!",
+          "label": "Diff 10.1"
+        },
+        {
+          "args": [
+            -5,
+            5,
+            0
+          ],
+          "expected": "normal",
+          "label": "Negatives diff 10"
+        },
+        {
+          "args": [
+            -5,
+            6,
+            0
+          ],
+          "expected": "alarm!",
+          "label": "Negatives diff 11"
+        },
+        {
+          "args": [
+            50,
+            50,
+            50
+          ],
+          "expected": "normal",
+          "label": "All equal"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    return [{'args': [rng.randint(80, 105), rng.randint(80, 105), rng.randint(80, 105)]} for _ in range(count)]\n"
+    },
+    {
+      "id": "code_ch07_n_roots",
+      "chapter_id": "ch07",
+      "title": "Quadratic Roots my_n_roots(a, b, c) (UEH P149)",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "my_n_roots",
+      "description_md": "Write `my_n_roots(a, b, c)` for quadratic `a*x² + b*x + c = 0` (`a != 0`). Return `(n_roots, roots)`:\n- If `b² > 4ac`: `n_roots = 2`, `roots = [smaller_real_root, larger_real_root]`\n- If `b² == 4ac`: `n_roots = 1`, `roots = [-b / (2*a)]`\n- If `b² < 4ac`: `n_roots = -2`, `roots = []` *(complex roots omitted as empty list, or inspect delta)*\n\nReturn `roots` as a **sorted Python list** of floats.",
+      "starter_code": "import math\n\ndef my_n_roots(a, b, c):\n    pass\n",
+      "reference_solution": "import math\n\ndef my_n_roots(a, b, c):\n    delta = b * b - 4 * a * c\n    if abs(delta) < 1e-12:\n        return (1, [-b / (2 * a)])\n    elif delta > 0:\n        sd = math.sqrt(delta)\n        r = sorted([(-b - sd) / (2 * a), (-b + sd) / (2 * a)])\n        return (2, r)\n    else:\n        return (-2, [])\n",
+      "hints": [
+        "Compute `delta = b * b - 4 * a * c` and handle `abs(delta) < 1e-12` as a double root.",
+        "Sort the two real roots with `sorted(...)` so order doesn't vary when `a < 0`!"
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            1,
+            0,
+            -9
+          ],
+          "expected": [
+            2,
+            [
+              -3.0,
+              3.0
+            ]
+          ],
+          "label": "Two real roots"
+        },
+        {
+          "args": [
+            1,
+            2,
+            1
+          ],
+          "expected": [
+            1,
+            [
+              -1.0
+            ]
+          ],
+          "label": "One double root"
+        },
+        {
+          "args": [
+            1,
+            0,
+            4
+          ],
+          "expected": [
+            -2,
+            []
+          ],
+          "label": "Two complex roots"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            3,
+            4,
+            5
+          ],
+          "expected": [
+            -2,
+            []
+          ],
+          "label": "Negative discriminant"
+        },
+        {
+          "args": [
+            2,
+            -7,
+            3
+          ],
+          "expected": [
+            2,
+            [
+              0.5,
+              3.0
+            ]
+          ],
+          "label": "Positive discriminant"
+        },
+        {
+          "args": [
+            -1,
+            0,
+            4
+          ],
+          "expected": [
+            2,
+            [
+              -2.0,
+              2.0
+            ]
+          ],
+          "label": "Negative a"
+        },
+        {
+          "args": [
+            4,
+            4,
+            1
+          ],
+          "expected": [
+            1,
+            [
+              -0.5
+            ]
+          ],
+          "label": "Double root fraction"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    cases = []\n    for _ in range(count):\n        a = rng.choice([-3, -2, -1, 1, 2, 3])\n        b = rng.randint(-10, 10)\n        c = rng.randint(-10, 10)\n        cases.append({'args': [a, b, c]})\n    return cases\n"
+    },
+    {
+      "id": "code_ch07_inside_triangle",
+      "chapter_id": "ch07",
+      "title": "Point in Triangle my_inside_triangle(x, y) (UEH P150)",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "my_inside_triangle",
+      "description_md": "Consider the right triangle with vertices `(0, 0)`, `(1, 0)`, and `(0, 1)`.\nWrite `my_inside_triangle(x, y)` returning:\n- `'outside'` if `(x, y)` lies outside the triangle\n- `'border'` if `(x, y)` lies on any edge/vertex (use `1e-9` float tolerance on `x + y == 1`)\n- `'inside'` if `(x, y)` lies strictly inside.",
+      "starter_code": "def my_inside_triangle(x, y):\n    pass\n",
+      "reference_solution": "def my_inside_triangle(x, y):\n    eps = 1e-9\n    if x < -eps or y < -eps or x + y > 1 + eps:\n        return 'outside'\n    if abs(x) <= eps or abs(y) <= eps or abs(x + y - 1) <= eps:\n        return 'border'\n    return 'inside'\n",
+      "hints": [
+        "Outside when `x < 0` or `y < 0` or `x + y > 1`.",
+        "Border when on `x == 0`, `y == 0`, or hypotenuse `x + y == 1` (use `eps = 1e-9` for float safety!)."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            0.5,
+            0.5
+          ],
+          "expected": "border",
+          "label": "On hypotenuse"
+        },
+        {
+          "args": [
+            0.25,
+            0.25
+          ],
+          "expected": "inside",
+          "label": "Strictly inside"
+        },
+        {
+          "args": [
+            0.8,
+            0.8
+          ],
+          "expected": "outside",
+          "label": "Outside"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            0.0,
+            0.0
+          ],
+          "expected": "border",
+          "label": "Origin vertex"
+        },
+        {
+          "args": [
+            1.0,
+            0.0
+          ],
+          "expected": "border",
+          "label": "(1,0) vertex"
+        },
+        {
+          "args": [
+            0.0,
+            1.0
+          ],
+          "expected": "border",
+          "label": "(0,1) vertex"
+        },
+        {
+          "args": [
+            0.0,
+            0.5
+          ],
+          "expected": "border",
+          "label": "On y-axis edge"
+        },
+        {
+          "args": [
+            -0.01,
+            0.2
+          ],
+          "expected": "outside",
+          "label": "Negative x"
+        },
+        {
+          "args": [
+            0.3,
+            0.7
+          ],
+          "expected": "border",
+          "label": "0.3 + 0.7 hypotenuse"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    return [{'args': [round(rng.uniform(-0.3, 1.2), 2), round(rng.uniform(-0.3, 1.2), 2)]} for _ in range(count)]\n"
+    },
+    {
+      "id": "code_ch08_my_max",
+      "chapter_id": "ch08",
+      "title": "Manual Maximum my_max(x) — No Built-in max() (UEH P151)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "my_max",
+      "description_md": "Write `my_max(x)` to return the largest value in non-empty list `x` using a loop.\n\n**Constraint**: Do NOT use Python's built-in `max()` or `sorted()` (enforced by AST checker!).",
+      "starter_code": "def my_max(x):\n    # Do NOT use max() or sorted()\n    pass\n",
+      "reference_solution": "def my_max(x):\n    best = x[0]\n    for val in x[1:]:\n        if val > best:\n            best = val\n    return best\n",
+      "hints": [
+        "Initialize `best = x[0]` — NOT `best = 0`! Otherwise all-negative lists like `[-5, -2, -9]` will fail.",
+        "Loop through `x[1:]` and update `best` whenever `val > best`."
+      ],
+      "constraints": {
+        "forbidden_calls": [
+          "max",
+          "sorted"
+        ],
+        "required_constructs": [
+          "loop"
+        ]
+      },
+      "visible_tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              5,
+              0
+            ]
+          ],
+          "expected": 5,
+          "label": "Basic positive"
+        },
+        {
+          "args": [
+            [
+              -10,
+              -3,
+              -7
+            ]
+          ],
+          "expected": -3,
+          "label": "All negative trap"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            [
+              42
+            ]
+          ],
+          "expected": 42,
+          "label": "Single element"
+        },
+        {
+          "args": [
+            [
+              7,
+              7,
+              7
+            ]
+          ],
+          "expected": 7,
+          "label": "All duplicates"
+        },
+        {
+          "args": [
+            [
+              -100,
+              -1
+            ]
+          ],
+          "expected": -1,
+          "label": "Two negatives"
+        },
+        {
+          "args": [
+            [
+              3.1,
+              3.14,
+              3.09
+            ]
+          ],
+          "expected": 3.14,
+          "label": "Floats"
+        },
+        {
+          "args": [
+            [
+              9,
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": 9,
+          "label": "Max at start"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    return [{'args': [[rng.randint(-100, 100) for _ in range(rng.randint(1, 15))]]} for _ in range(count)]\n"
+    },
+    {
+      "id": "code_ch08_my_n_max",
+      "chapter_id": "ch08",
+      "title": "Top N Elements my_n_max(x, n) (UEH P151)",
+      "difficulty": "medium",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "my_n_max",
+      "description_md": "Write `my_n_max(x, n)` returning a list containing the `n` largest elements of `x` in **descending** order. Do NOT mutate the caller's list `x`. Assume `1 <= n <= len(x)`.",
+      "starter_code": "def my_n_max(x, n):\n    pass\n",
+      "reference_solution": "def my_n_max(x, n):\n    pool = list(x)\n    result = []\n    for _ in range(n):\n        m = max(pool)\n        result.append(m)\n        pool.remove(m)\n    return result\n",
+      "hints": [
+        "Work on a copy `pool = list(x)` so you don't destroy the caller's list.",
+        "Repeat `n` times: find `max(pool)`, append it, and `pool.remove(m)`."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            [
+              10,
+              1,
+              2,
+              5,
+              9
+            ],
+            3
+          ],
+          "expected": [
+            10,
+            9,
+            5
+          ],
+          "label": "Top 3"
+        },
+        {
+          "args": [
+            [
+              -5,
+              -1,
+              -10
+            ],
+            2
+          ],
+          "expected": [
+            -1,
+            -5
+          ],
+          "label": "Negatives"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              9
+            ],
+            1
+          ],
+          "expected": [
+            9
+          ],
+          "label": "n = 1"
+        },
+        {
+          "args": [
+            [
+              3,
+              1,
+              2
+            ],
+            3
+          ],
+          "expected": [
+            3,
+            2,
+            1
+          ],
+          "label": "n == len(x)"
+        },
+        {
+          "args": [
+            [
+              5,
+              5,
+              2,
+              5
+            ],
+            2
+          ],
+          "expected": [
+            5,
+            5
+          ],
+          "label": "Duplicates"
+        },
+        {
+          "args": [
+            [
+              100,
+              0,
+              -50,
+              50
+            ],
+            2
+          ],
+          "expected": [
+            100,
+            50
+          ],
+          "label": "Mixed signs"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    cases = []\n    for _ in range(count):\n        lst = [rng.randint(-50, 50) for _ in range(rng.randint(3, 12))]\n        n = rng.randint(1, len(lst))\n        cases.append({'args': [lst, n]})\n    return cases\n"
+    },
+    {
+      "id": "code_ch08_snt_prime",
+      "chapter_id": "ch08",
+      "title": "Prime Checker snt(n) Returning 1 / 0 (UEH P153)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "function",
+      "entry_point": "snt",
+      "description_md": "From UEH Practice Exercise 5: A number is prime if it is divisible only by `1` and itself. `1` is NOT prime.\n\nWrite `snt(n)` returning **`1`** if `n` is prime, and **`0`** otherwise (strictly integer `1`/`0`, not `True`/`False`).",
+      "starter_code": "def snt(n):\n    # Return integer 1 if prime, 0 otherwise\n    pass\n",
+      "reference_solution": "def snt(n):\n    if n < 2:\n        return 0\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return 0\n        d += 1\n    return 1\n",
+      "hints": [
+        "Handle `n < 2` immediately by returning `0` (so `0`, `1`, and negatives return `0`).",
+        "Only test divisors `d` up to `d * d <= n` for fast O(√n) checking."
+      ],
+      "constraints": {},
+      "visible_tests": [
+        {
+          "args": [
+            2
+          ],
+          "expected": 1,
+          "label": "Smallest prime 2"
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 0,
+          "label": "1 is NOT prime"
+        },
+        {
+          "args": [
+            9
+          ],
+          "expected": 0,
+          "label": "Odd composite 9"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0,
+          "label": "0"
+        },
+        {
+          "args": [
+            -7
+          ],
+          "expected": 0,
+          "label": "Negative"
+        },
+        {
+          "args": [
+            4
+          ],
+          "expected": 0,
+          "label": "4"
+        },
+        {
+          "args": [
+            17
+          ],
+          "expected": 1,
+          "label": "17"
+        },
+        {
+          "args": [
+            25
+          ],
+          "expected": 0,
+          "label": "Square of prime 25"
+        },
+        {
+          "args": [
+            97
+          ],
+          "expected": 1,
+          "label": "Large prime 97"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    return [{'args': [rng.randint(1, 200)]} for _ in range(count)]\n"
+    },
+    {
+      "id": "code_ch08_mult_table",
+      "chapter_id": "ch08",
+      "title": "Multiplication Table (stdin/stdout, UEH P109)",
+      "difficulty": "easy",
+      "source": "pdf_original",
+      "runner_type": "stdin_stdout",
+      "entry_point": "",
+      "description_md": "Read an integer `n` from stdin and print its multiplication table from `1` to `10` in the exact format:\n```\n5 x 1 = 5\n5 x 2 = 10\n...\n5 x 10 = 50\n```",
+      "starter_code": "n = int(input())\n# Print n x 1 = ... up to n x 10 = ...\n",
+      "reference_solution": "n = int(input())\nfor i in range(1, 11):\n    print(f'{n} x {i} = {n * i}')\n",
+      "hints": [
+        "Remember `range(1, 11)` stops at `10` (it excludes `11`).",
+        "Match exact spacing around `x` and `=`: `f'{n} x {i} = {n * i}'`."
+      ],
+      "constraints": {
+        "required_constructs": [
+          "loop"
+        ]
+      },
+      "visible_tests": [
+        {
+          "stdin": "5\n",
+          "expected_stdout": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50",
+          "label": "UEH example n=5"
+        }
+      ],
+      "hidden_tests": [
+        {
+          "stdin": "1\n",
+          "expected_stdout": "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n1 x 4 = 4\n1 x 5 = 5\n1 x 6 = 6\n1 x 7 = 7\n1 x 8 = 8\n1 x 9 = 9\n1 x 10 = 10",
+          "label": "n = 1"
+        },
+        {
+          "stdin": "0\n",
+          "expected_stdout": "0 x 1 = 0\n0 x 2 = 0\n0 x 3 = 0\n0 x 4 = 0\n0 x 5 = 0\n0 x 6 = 0\n0 x 7 = 0\n0 x 8 = 0\n0 x 9 = 0\n0 x 10 = 0",
+          "label": "n = 0"
+        },
+        {
+          "stdin": "-3\n",
+          "expected_stdout": "-3 x 1 = -3\n-3 x 2 = -6\n-3 x 3 = -9\n-3 x 4 = -12\n-3 x 5 = -15\n-3 x 6 = -18\n-3 x 7 = -21\n-3 x 8 = -24\n-3 x 9 = -27\n-3 x 10 = -30",
+          "label": "n = -3"
+        }
+      ],
+      "random_generator_code": "def generate_cases(rng, count):\n    return [{'stdin': f'{rng.randint(-12, 20)}\\n'} for _ in range(count)]\n"
+    }
+  ]
+}

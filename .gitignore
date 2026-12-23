@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local user data (API keys, settings, SQLite DB, caches)
+user_data/
+
+# Build output (PyInstaller)
+build/
+dist/
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+
+# Packaged archive of the project
+pyrevise-studio.zip
+
+# Course material (not redistributed)
+Competitive Programming 1.pdf
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

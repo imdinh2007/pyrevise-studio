@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="rpg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>PyRevise Studio — 16-bit Pixel RPG &amp; Python Revision</title>
+  <meta name="description" content="Offline-capable desktop revision studio for Computer Science and Python with 16-bit Pixel RPG gamification, anti-hardcoding test suites, and OpenCode Go AI review.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="/static/css/rpg.css?v=4">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar (232px) -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <button type="button" class="brand" id="btn-brand-home" aria-label="Go to Chapters">
+        <span class="brand-mark" aria-hidden="true">
+          <img class="brand-fold brand-fold-lower" src="/static/assets/brand-lower-fold.svg" alt="">
+          <img class="brand-fold brand-fold-upper" src="/static/assets/brand-upper-fold.svg" alt="">
+        </span>
+        <span class="brand-title"><strong>PyRevise </strong><span>Studio</span></span>
+      </button>
+
+      <!-- Active Deck Switcher -->
+      <div class="deck-switcher-wrap">
+        <button type="button" class="deck-switcher-btn" id="btn-deck-switcher" aria-haspopup="menu" aria-expanded="false">
+          <span class="ico ico-20 ico-stack" aria-hidden="true"></span>
+          <span class="deck-meta">
+            <span class="deck-name" id="active-deck-name">UEH CS &amp; Python</span>
+            <span class="deck-sub" id="active-deck-sub">TS. Đặng Trí Dũng</span>
+          </span>
+          <span class="ico ico-16 ico-arrow" aria-hidden="true"></span>
+        </button>
+        <div id="deck-menu" class="popover-menu hidden" role="menu" aria-label="Switch study deck"></div>
+      </div>
+
+      <!-- Compact Pixel RPG Hero HUD -->
+      <button type="button" class="sidebar-hero-hud hidden" id="sidebar-hero-hud" aria-label="Open Hero Sheet and Bestiary">
+        <div class="hud-top-row">
+          <div class="hud-portrait-box">
+            <img id="hud-hero-portrait" src="/static/assets/rpg/hero_mage.png" alt="Hero portrait" class="pixel-img">
+            <img id="hud-pet-mini" src="" alt="" class="hud-pet-mini hidden">
+          </div>
+          <div class="hud-identity">
+            <div class="hud-hero-name" id="hud-hero-name">Apprentice</div>
+            <div class="hud-hero-lv" id="hud-hero-lv">LV.1 · Mage</div>
+          </div>
+        </div>
+        <div class="hud-bars">
+          <div class="hud-bar-row">
+            <span>HP</span>
+            <div class="hud-bar-track"><div class="hud-bar-fill is-hp" id="hud-hp-fill" style="width:100%;"></div></div>
+            <span id="hud-hp-text">95/95</span>
+          </div>
+          <div class="hud-bar-row">
+            <span>XP</span>
+            <div class="hud-bar-track"><div class="hud-bar-fill is-xp" id="hud-xp-fill" style="width:0%;"></div></div>
+            <span id="hud-xp-text">0/80</span>
+          </div>
+        </div>
+        <div class="hud-meta-row">
+          <span id="hud-gold-text">💰 50 G</span>
+          <span id="hud-streak-text">🔥 0</span>
+        </div>
+      </button>
+
+      <!-- Primary Workspace Navigation -->
+      <nav class="nav-section" aria-label="Workspace">
+        <div class="nav-group-label">Workspace</div>
+        <button type="button" class="nav-item" data-view="rpg-world">
+          <span style="font-size:16px;line-height:1;width:19px;text-align:center;" aria-hidden="true">⚔️</span>
+          <span class="nav-label">RPG World</span>
+        </button>
+        <button type="button" class="nav-item active" data-view="chapters">
+          <span class="ico ico-19 ico-book" aria-hidden="true"></span>
+          <span class="nav-label">Chapters</span>
+          <span class="nav-count" id="nav-count-chapters">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="gotchas">
+          <span class="ico ico-19 ico-zap" aria-hidden="true"></span>
+          <span class="nav-label">Edge Cases</span>
+          <span class="nav-count" id="nav-count-gotchas">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="coding">
+          <span class="ico ico-19 ico-code" aria-hidden="true"></span>
+          <span class="nav-label">Coding Lab</span>
+          <span class="nav-count" id="nav-count-coding">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="mistakes">
+          <span class="ico ico-19 ico-retry" aria-hidden="true"></span>
+          <span class="nav-label">Mistake Review</span>
+          <span class="nav-count is-danger" id="nav-count-mistakes">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="exam">
+          <span class="ico ico-19 ico-exam" aria-hidden="true"></span>
+          <span class="nav-label">Mock Exam</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer: OpenCode Go, Settings, Appearance -->
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-api-btn" id="btn-sidebar-api" aria-label="OpenCode Go Settings">
+          <span class="api-dot" id="sidebar-api-dot" aria-hidden="true"></span>
+          <span class="api-meta">
+            <span class="api-title">OpenCode Go</span>
+            <span class="api-sub" id="sidebar-api-sub">Offline · Add key</span>
+          </span>
+          <span class="ico ico-16 ico-chev" aria-hidden="true"></span>
+        </button>
+
+        <div class="sidebar-divider" aria-hidden="true"></div>
+
+        <button type="button" class="nav-item nav-item-settings" data-view="settings" id="btn-nav-settings">
+          <span class="ico ico-19 ico-gear" aria-hidden="true"></span>
+          <span class="nav-label">Settings</span>
+        </button>
+
+        <div class="appearance-toggle" role="group" aria-label="Appearance">
+          <button type="button" class="theme-btn active" id="btn-theme-rpg" aria-pressed="true">
+            <span aria-hidden="true">⚔️</span>
+            <span>RPG</span>
+          </button>
+          <button type="button" class="theme-btn" id="btn-theme-dark" aria-pressed="false">
+            <span class="ico ico-14 ico-moon" aria-hidden="true"></span>
+            <span>Dark</span>
+          </button>
+          <button type="button" class="theme-btn" id="btn-theme-light" aria-pressed="false">
+            <span class="ico ico-14 ico-sun" aria-hidden="true"></span>
+            <span>Light</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title-area" id="topbar-title-area">
+          <h1 class="page-title" id="page-title">Chapters</h1>
+        </div>
+        <div class="topbar-actions" id="topbar-actions">
+          <button type="button" class="btn btn-secondary btn-fullscreen" id="btn-app-fullscreen" data-app-fullscreen aria-label="Enter fullscreen" aria-pressed="false" title="Enter fullscreen (F11)">
+            <span class="fs-glyph" aria-hidden="true">⛶</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-open-pdf">
+            <span class="ico ico-17 ico-upload" aria-hidden="true"></span>
+            <span>Import PDF</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-open-ai-gen">
+            <span class="ico ico-17 ico-spark" aria-hidden="true"></span>
+            <span>AI Generate</span>
+          </button>
+        </div>
+        <div class="exam-status-pill hidden" id="topbar-exam-pill">
+          <span class="ico ico-16 ico-exam" aria-hidden="true"></span>
+          <span>Exam in progress</span>
+        </div>
+      </header>
+
+      <main class="content-viewport" id="content-viewport">
+        <!-- ================================================================
+             VIEW 0: PYTHORIA 2D WALKABLE PIXEL RPG WORLD
+             ================================================================ -->
+        <section id="view-rpg-world" class="view" aria-label="Pythoria RPG World">
+          <div class="rpg-world-toolbar">
+            <div class="rpg-zone-info">
+              <span class="rpg-zone-badge" id="rpg-zone-badge">SAFE ZONE</span>
+              <div style="min-width:0;">
+                <div class="rpg-zone-title" id="rpg-zone-title">Pythoria Hub Town</div>
+                <div class="rpg-zone-sub" id="rpg-zone-sub">Visit the Shrine, Shop, Colosseum, or step through the World Gate.</div>
+              </div>
+            </div>
+            <div class="rpg-quick-actions">
+              <span class="rpg-zone-badge" id="rpg-tb-lv">LV.1</span>
+              <span class="rpg-zone-badge" id="rpg-tb-hp" style="border-color:#46e088;color:#7dffb3;">❤️ 95/95</span>
+              <span class="rpg-zone-badge" id="rpg-tb-gold" style="border-color:#f0c44b;color:#ffe48a;">💰 50G</span>
+              <button type="button" class="rpg-tb-btn is-gold" id="btn-rpg-gate">🌀 World Gate</button>
+              <button type="button" class="rpg-tb-btn" id="btn-rpg-shop">⚒️ Shop</button>
+              <button type="button" class="rpg-tb-btn" id="btn-rpg-codex">👑 Hero</button>
+              <button type="button" class="rpg-tb-btn" id="btn-rpg-bestiary">📖 Bestiary</button>
+              <button type="button" class="rpg-tb-btn hidden" id="btn-rpg-return-town">↩ Town</button>
+              <button type="button" class="rpg-tb-btn" id="btn-rpg-fullscreen" data-app-fullscreen aria-label="Enter fullscreen" aria-pressed="false" title="Enter fullscreen (F11)"><span class="fs-glyph" aria-hidden="true">⛶</span><span class="fs-label">Fullscreen</span></button>
+              <button type="button" class="rpg-tb-btn" id="btn-rpg-dpad-toggle" title="Toggle On-Screen D-Pad">🎮</button>
+              <button type="button" class="rpg-tb-btn is-active" id="btn-rpg-sfx" title="Toggle 16-bit SFX">🔊 SFX</button>
+              <button type="button" class="rpg-tb-btn" id="btn-rpg-bgm" title="Toggle Chiptune Music">🎵 Mute</button>
+            </div>
+          </div>
+
+          <div class="rpg-canvas-stage">
+            <canvas id="rpg-canvas" width="960" height="540" aria-label="Walkable 2D Pixel RPG map"></canvas>
+            <div class="rpg-controls-hint">WASD / Arrows / Click · [E] Interact</div>
+            <div class="rpg-dungeon-stats-pill hidden" id="rpg-dungeon-stats-pill"></div>
+            <button type="button" class="rpg-interact-prompt hidden" id="rpg-interact-prompt">[E] Interact</button>
+
+            <div id="rpg-dpad-wrap" class="hidden">
+              <div class="rpg-dpad-overlay" aria-label="On-screen D-Pad">
+                <div></div>
+                <button type="button" class="rpg-dpad-btn" data-dpad="up" aria-label="Move up">▲</button>
+                <div></div>
+                <button type="button" class="rpg-dpad-btn" data-dpad="left" aria-label="Move left">◀</button>
+                <div></div>
+                <button type="button" class="rpg-dpad-btn" data-dpad="right" aria-label="Move right">▶</button>
+                <div></div>
+                <button type="button" class="rpg-dpad-btn" data-dpad="down" aria-label="Move down">▼</button>
+                <div></div>
+              </div>
+              <button type="button" class="rpg-dpad-action" id="btn-dpad-action" aria-label="Interact">A</button>
+            </div>
+          </div>
+
+          <div class="rpg-warp-strip" aria-label="Quick town destinations">
+            <span style="font-family:var(--font-pixel);font-size:9px;color:#b0a9d4;">QUICK WARP:</span>
+            <button type="button" class="rpg-warp-pill" data-town-warp="gate">🌀 Chapter Dungeons</button>
+            <button type="button" class="rpg-warp-pill" data-town-warp="library">📚 Academy Library</button>
+            <button type="button" class="rpg-warp-pill" data-town-warp="shrine">💚 Healing Shrine</button>
+            <button type="button" class="rpg-warp-pill" data-town-warp="arena">🏆 Colosseum (Exam)</button>
+            <button type="button" class="rpg-warp-pill" data-town-warp="shop">⚒️ Item Shop</button>
+            <button type="button" class="rpg-warp-pill" data-town-warp="codex">👑 Bestiary &amp; Badges</button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 1: CHAPTERS
+             ================================================================ -->
+        <section id="view-chapters" class="view active" aria-label="Chapters">
+          <div class="hero-banner" id="chapters-hero">
+            <img class="hero-bg-img" src="/static/assets/hero-sunset.png" alt="">
+            <div class="hero-scrim" aria-hidden="true"></div>
+            <div class="hero-content">
+              <div class="hero-eyebrow">
+                <span class="ico ico-16 ico-book" aria-hidden="true"></span>
+                <span id="hero-eyebrow-text">CHAPTER 01</span>
+              </div>
+              <h2 class="hero-title" id="hero-title">Operators, math Module &amp; Boolean Logic</h2>
+              <p class="hero-sub" id="hero-sub">Python như máy tính &amp; Toán tử logic</p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn-hero-primary" id="btn-hero-resume">
+                <span>Resume practice</span>
+                <span class="ico ico-16 ico-right" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="btn-hero-secondary" id="btn-hero-notes">
+                <span class="ico ico-16 ico-pages" aria-hidden="true"></span>
+                <span>Notes &amp; Gotchas</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="deck-summary-bar" id="deck-overview-strip"></div>
+
+          <div class="chapter-browser">
+            <div class="browser-toolbar">
+              <h2 class="browser-title">All chapters</h2>
+              <div class="search-box">
+                <span class="ico ico-16 ico-search" aria-hidden="true"></span>
+                <input type="search" id="chapters-search" placeholder="Search chapters..." aria-label="Search chapters">
+              </div>
+              <div class="filter-wrap">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-chapters-filter" aria-haspopup="menu" aria-expanded="false">
+                  <span class="ico ico-16 ico-filter" aria-hidden="true"></span>
+                  <span id="chapters-filter-label">Filter</span>
+                </button>
+                <div id="chapter-filter-menu" class="popover-menu align-right hidden" role="menu" aria-label="Filter chapters">
+                  <button type="button" class="popover-item active" data-filter="all">All chapters</button>
+                  <button type="button" class="popover-item" data-filter="mastered">Mastered (100%)</button>
+                  <button type="button" class="popover-item" data-filter="in_progress">In progress</button>
+                  <button type="button" class="popover-item" data-filter="not_started">Not started</button>
+                  <div class="popover-divider"></div>
+                  <button type="button" class="popover-item" data-filter="has_coding">Has coding exercises</button>
+                  <button type="button" class="popover-item" data-filter="has_gotchas">Has edge-case gotchas</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="chapter-table">
+              <div class="chapter-table-head">
+                <span>Chapter</span>
+                <span>Mastery</span>
+                <span>MCQs</span>
+                <span>Gotchas</span>
+                <span>Coding</span>
+                <span class="col-actions">Actions</span>
+              </div>
+              <div id="chapters-table-body"></div>
+            </div>
+
+            <div class="pagination-bar" id="chapters-pagination"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 2: CHAPTER PRACTICE
+             ================================================================ -->
+        <section id="view-chapter-practice" class="view" aria-label="Chapter practice">
+          <div class="session-header">
+            <div class="session-header-info">
+              <h2 class="session-title" id="chp-title">Chapter</h2>
+              <div class="session-meta" id="chp-meta"></div>
+            </div>
+            <div class="session-actions">
+              <button type="button" class="btn btn-secondary" id="btn-chp-notes">
+                <span class="ico ico-16 ico-pages" aria-hidden="true"></span>
+                <span>Notes &amp; Gotchas</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-chp-generate">
+                <span class="ico ico-16 ico-spark" aria-hidden="true"></span>
+                <span>Generate questions</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="underline-tabs" id="chp-tabs" role="tablist">
+            <button type="button" class="u-tab active" role="tab" data-chp-tab="mcqs">MCQs <span class="tab-count" id="chp-count-mcqs">0</span></button>
+            <button type="button" class="u-tab" role="tab" data-chp-tab="gotchas">Gotchas <span class="tab-count" id="chp-count-gotchas">0</span></button>
+            <button type="button" class="u-tab" role="tab" data-chp-tab="coding">Coding exercises <span class="tab-count" id="chp-count-coding">0</span></button>
+          </div>
+
+          <div class="practice-split" id="chp-mcq-workspace">
+            <div id="chp-question-slot"></div>
+            <aside class="practice-sidebar" aria-label="Chapter session sidebar">
+              <div class="side-card">
+                <h3 class="side-card-title">Question navigator</h3>
+                <div class="navigator-grid" id="chp-nav-grid"></div>
+                <div class="side-status-row" id="chp-nav-status"></div>
+              </div>
+              <div class="side-card">
+                <h3 class="side-card-title">Chapter resources</h3>
+                <button type="button" class="resource-link-row" id="btn-chp-res-notes">
+                  <span class="ico ico-17 ico-pages" aria-hidden="true"></span>
+                  <span>Notes &amp; Gotchas</span>
+                  <span class="ico ico-15 ico-chev" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="resource-link-row" id="btn-chp-res-coding">
+                  <span class="ico ico-17 ico-code" aria-hidden="true"></span>
+                  <span>Coding exercises</span>
+                  <span class="ico ico-15 ico-chev" aria-hidden="true"></span>
+                </button>
+              </div>
+            </aside>
+          </div>
+
+          <div id="chp-coding-workspace" class="coding-card-grid hidden"></div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 3: EDGE CASES & GOTCHAS
+             ================================================================ -->
+        <section id="view-gotchas" class="view" aria-label="Edge cases and gotchas">
+          <div class="session-header">
+            <div class="session-header-info">
+              <h2 class="session-title" id="gotcha-heading">Edge-case questions</h2>
+              <div class="session-meta" id="gotcha-sub">Practice Python pitfalls across your active deck.</div>
+            </div>
+            <div class="session-actions">
+              <select id="gotcha-filter-chapter" class="select-control select-sm" aria-label="Filter by chapter">
+                <option value="">All chapters</option>
+              </select>
+              <select id="gotcha-filter-difficulty" class="select-control select-sm" aria-label="Filter by difficulty">
+                <option value="">All difficulties</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="practice-split">
+            <div id="gotcha-question-slot"></div>
+            <aside class="practice-sidebar" aria-label="Gotcha categories">
+              <div class="side-card">
+                <h3 class="side-card-title">Categories</h3>
+                <div class="category-list" id="gotcha-categories-list"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 4: CODING LAB
+             ================================================================ -->
+        <section id="view-coding" class="view view-coding" aria-label="Coding lab">
+          <div id="rpg-boss-banner" class="rpg-context-banner is-boss hidden"></div>
+          <div class="coding-toolbar">
+            <select id="coding-filter-chapter" class="select-control select-sm" style="width:176px;flex-shrink:0;" aria-label="Filter by chapter">
+              <option value="">All chapters</option>
+            </select>
+            <select id="coding-filter-runner" class="select-control select-sm" style="width:172px;flex-shrink:0;" aria-label="Filter by runner type">
+              <option value="">All runner types</option>
+              <option value="function">Function (def)</option>
+              <option value="stdin_stdout">stdin / stdout</option>
+              <option value="numpy_function">NumPy Array</option>
+              <option value="file_csv">File / CSV I/O</option>
+            </select>
+            <div class="coding-picker-wrap">
+              <button type="button" class="problem-picker-btn" id="btn-problem-picker" aria-haspopup="menu" aria-expanded="false">
+                <span class="ico ico-16 ico-code" aria-hidden="true"></span>
+                <span class="picker-idx" id="coding-picker-idx">00 / 00</span>
+                <span class="picker-title" id="coding-picker-title">Select a problem</span>
+                <span class="ico ico-16 ico-arrow" aria-hidden="true"></span>
+              </button>
+              <div id="problem-picker-menu" class="popover-menu hidden" role="menu" aria-label="Select coding problem"></div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-coding-prev">
+              <span class="ico ico-15 ico-left" aria-hidden="true"></span>
+              <span>Previous</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-coding-next">
+              <span>Next</span>
+              <span class="ico ico-15 ico-right" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="coding-split">
+            <!-- Problem Description Pane -->
+            <div class="coding-desc-card" id="coding-desc-pane">
+              <div id="coding-empty-msg" class="muted-text hidden">No coding problems match the current filters.</div>
+              <div id="coding-desc-content">
+                <div class="coding-desc-top">
+                  <span class="question-eyebrow" id="prob-eyebrow">CHAPTER</span>
+                  <button type="button" class="btn-link-inline" id="btn-prob-notes">
+                    <span class="ico ico-15 ico-pages" aria-hidden="true"></span>
+                    <span>Notes &amp; Gotchas</span>
+                  </button>
+                </div>
+                <h2 class="coding-prob-title" id="prob-title"></h2>
+                <div class="badge-row" id="prob-badges"></div>
+                <div class="coding-prob-body" id="prob-description"></div>
+
+                <div class="constraints-box hidden" id="prob-constraints">
+                  <div class="constraints-head">
+                    <span class="ico ico-15 ico-zap" aria-hidden="true"></span>
+                    <span>Constraints</span>
+                  </div>
+                  <div class="constraints-body" id="prob-constraints-body"></div>
+                </div>
+
+                <div class="sample-cases-section">
+                  <h3 class="mini-heading">Sample cases</h3>
+                  <div id="prob-visible-tests" style="display:flex;flex-direction:column;gap:8px;"></div>
+                  <div class="sample-meta-note" id="prob-hidden-meta"></div>
+                </div>
+
+                <div class="assist-list">
+                  <button type="button" class="assist-row-btn" id="btn-next-hint">
+                    <span class="ico ico-16 ico-zap" aria-hidden="true"></span>
+                    <span id="hint-btn-label">Show hint (0/0)</span>
+                    <span class="ico ico-15 ico-chev" aria-hidden="true"></span>
+                  </button>
+                  <div id="prob-hints-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+
+                  <button type="button" class="assist-row-btn" id="btn-reveal-solution">
+                    <span class="ico ico-16 ico-code" aria-hidden="true"></span>
+                    <span id="sol-btn-label">Reveal reference solution</span>
+                    <span class="ico ico-15 ico-chev" aria-hidden="true"></span>
+                  </button>
+                  <div id="prob-solution-box" class="hidden"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Code Editor + Results -->
+            <div class="coding-right-col">
+              <div class="editor-card">
+                <div class="editor-card-head">
+                  <div class="editor-file-tag">
+                    <span class="ico ico-16 ico-code" aria-hidden="true"></span>
+                    <span>solution.py</span>
+                  </div>
+                  <div class="editor-head-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-code">
+                      <span class="ico ico-15 ico-retry" aria-hidden="true"></span>
+                      <span>Reset</span>
+                    </button>
+                    <button type="button" class="btn btn-raised btn-sm" id="btn-run-sample" title="Ctrl+Enter">
+                      <span class="ico ico-15 ico-right" aria-hidden="true"></span>
+                      <span>Run sample</span>
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-submit-code" title="Ctrl+Shift+Enter">
+                      <span class="ico ico-15 ico-spark" aria-hidden="true"></span>
+                      <span>Submit &amp; analyze</span>
+                    </button>
+                  </div>
+                </div>
+                <div id="cm-editor-host" class="cm-editor-host" aria-label="Python code editor"></div>
+                <div class="editor-card-foot">
+                  <span>Python 3 &nbsp;·&nbsp; Spaces: 4</span>
+                  <div class="editor-shortcuts">
+                    <span>Run <strong>Ctrl+Enter</strong></span>
+                    <span>Submit <strong>Ctrl+Shift+Enter</strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="results-card">
+                <div class="underline-tabs" role="tablist">
+                  <button type="button" class="u-tab active" role="tab" data-res-tab="output">Test results &amp; AI review</button>
+                  <button type="button" class="u-tab" role="tab" data-res-tab="scratch">Custom input</button>
+                  <button type="button" class="u-tab" role="tab" data-res-tab="history">History</button>
+                </div>
+                <div class="results-body">
+                  <div id="res-tab-output" class="tab-panel active">
+                    <div id="verdict-banner" class="verdict-banner hidden"></div>
+                    <div id="eval-tiles-area" class="eval-tiles hidden"></div>
+                    <div id="eval-layer-detail" class="layer-detail-box hidden"></div>
+                    <div id="ai-review-slot"></div>
+                    <div id="eval-empty-msg" class="muted-text">Run sample tests (Ctrl+Enter) or Submit &amp; analyze (Ctrl+Shift+Enter) to verify against visible, hidden edge-case, and randomized tests.</div>
+                  </div>
+
+                  <div id="res-tab-scratch" class="tab-panel">
+                    <div class="field-group">
+                      <label class="field-label" for="scratch-input" id="scratch-label">Function arguments</label>
+                      <span class="field-hint" id="scratch-hint">Enter arguments as a JSON array. Wrap a list argument in an outer array.</span>
+                      <textarea id="scratch-input" class="textarea-control mono" rows="3" placeholder="[[4, 2, 4, 1]]"></textarea>
+                    </div>
+                    <div class="custom-input-actions">
+                      <button type="button" class="btn btn-primary btn-sm" id="btn-run-custom">
+                        <span class="ico ico-15 ico-right" aria-hidden="true"></span>
+                        <span>Run with custom input</span>
+                      </button>
+                      <button type="button" class="btn-link-inline" id="btn-use-sample-input">Use sample input</button>
+                    </div>
+                    <div id="scratch-error" class="scratch-error hidden"></div>
+                    <div id="scratch-output" class="scratch-output hidden"></div>
+                  </div>
+
+                  <div id="res-tab-history" class="tab-panel">
+                    <div id="submissions-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 5: MISTAKE REVIEW
+             ================================================================ -->
+        <section id="view-mistakes" class="view" aria-label="Mistake review">
+          <div id="rpg-shrine-banner" class="rpg-context-banner is-shrine hidden"></div>
+          <div id="mistakes-active-wrap" class="hidden" style="display:flex;flex-direction:column;gap:18px;">
+            <div class="session-header">
+              <div class="session-header-info">
+                <h2 class="session-title" id="mistakes-heading">0 items to review</h2>
+                <div class="session-meta" id="mistakes-sub"></div>
+              </div>
+              <span class="badge badge-warning">Retry mode</span>
+            </div>
+
+            <div class="practice-split">
+              <div id="mistakes-question-slot"></div>
+              <aside class="practice-sidebar" aria-label="Review queue">
+                <div class="side-card">
+                  <h3 class="side-card-title">Review queue</h3>
+                  <div class="queue-list" id="mistakes-mcq-queue"></div>
+                  <div id="mistakes-coding-wrap" class="hidden">
+                    <div class="queue-group-title">Coding exercises</div>
+                    <div class="queue-list" id="mistakes-coding-queue"></div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <div id="mistakes-empty-wrap" class="all-clear-wrap hidden">
+            <img class="all-clear-img" src="/static/assets/hero-sunset.png" alt="">
+            <h2 class="all-clear-title">You're all caught up</h2>
+            <p class="muted-text" style="margin:0;">No missed questions or unverified exercises left in this deck.</p>
+            <button type="button" class="btn btn-primary" id="btn-mistakes-back-chapters">
+              <span>Back to chapters</span>
+              <span class="ico ico-16 ico-right" aria-hidden="true"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 6: MOCK EXAM
+             ================================================================ -->
+        <section id="view-exam" class="view" aria-label="Mock exam">
+          <div id="rpg-arena-banner" class="rpg-context-banner is-arena hidden"></div>
+          <!-- Setup -->
+          <div id="exam-setup-panel" class="exam-setup-grid">
+            <div class="exam-config-card">
+              <h2 class="settings-card-title">
+                <span class="ico ico-20 ico-exam" aria-hidden="true"></span>
+                <span>Configure your exam</span>
+              </h2>
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="exam-count">Questions (1–60)</label>
+                  <input id="exam-count" type="number" class="input-control" min="1" max="60" value="12">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="exam-timer">Minutes (0 for untimed, max 180)</label>
+                  <input id="exam-timer" type="number" class="input-control" min="0" max="180" value="15">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="exam-chapters-head">
+                  <span class="field-label" id="exam-chapters-label">Chapters · 0 selected</span>
+                  <button type="button" class="btn-link-inline" id="btn-exam-toggle-all">Clear all</button>
+                </div>
+                <div class="exam-chapter-list" id="exam-chapter-checks"></div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:12px;padding-top:4px;">
+                <label class="toggle-row">
+                  <span class="field-label" style="color:var(--text-primary);">Include edge-case gotchas</span>
+                  <span class="toggle-switch">
+                    <input type="checkbox" id="exam-include-gotchas" checked>
+                    <span class="toggle-track"></span>
+                  </span>
+                </label>
+                <label class="toggle-row">
+                  <span class="field-label" style="color:var(--text-primary);">Gotchas only</span>
+                  <span class="toggle-switch">
+                    <input type="checkbox" id="exam-gotchas-only">
+                    <span class="toggle-track"></span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="practice-sidebar">
+              <div class="exam-preview-card">
+                <img class="exam-preview-img" src="/static/assets/hero-sunset.png" alt="">
+                <p class="exam-preview-summary" id="exam-preview-summary">12 questions · 15 min</p>
+                <p class="muted-text" style="margin:0;">You can change your answers until you submit. The exam ends automatically when time runs out.</p>
+                <button type="button" class="btn btn-primary" id="btn-start-exam" style="width:100%;">
+                  <span class="ico ico-16 ico-right" aria-hidden="true"></span>
+                  <span>Start mock exam</span>
+                </button>
+              </div>
+
+              <div class="side-card">
+                <h3 class="side-card-title">
+                  <span class="ico ico-17 ico-retry" style="color:var(--brand-accent);" aria-hidden="true"></span>
+                  <span>Recent mock exams</span>
+                </h3>
+                <div id="exam-history-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Exam -->
+          <div id="exam-active-panel" class="hidden" style="display:flex;flex-direction:column;gap:18px;">
+            <div class="session-header">
+              <div class="session-header-info">
+                <h2 class="session-title" id="exam-active-title">Question 1 of 12</h2>
+                <div class="session-meta" id="exam-active-meta">0 answered · 12 remaining</div>
+              </div>
+              <div class="session-actions">
+                <div class="exam-clock-pill" id="exam-clock">Untimed</div>
+                <button type="button" class="btn btn-primary" id="btn-finish-exam">
+                  <span class="ico ico-16 ico-check" aria-hidden="true"></span>
+                  <span>Finish &amp; grade exam</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="practice-split">
+              <div id="exam-question-slot"></div>
+              <aside class="practice-sidebar" aria-label="Exam navigator">
+                <div class="side-card">
+                  <h3 class="side-card-title">Question navigator</h3>
+                  <div class="navigator-grid" id="exam-nav-grid"></div>
+                  <div class="side-status-row" id="exam-nav-status"></div>
+                </div>
+                <div class="side-card">
+                  <h3 class="side-card-title">Exam details</h3>
+                  <div class="muted-text" id="exam-details-meta"></div>
+                  <div class="muted-text">Answers are graded when you finish or time runs out.</div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div id="exam-result-panel" class="hidden" style="display:flex;flex-direction:column;gap:18px;">
+            <div class="score-banner">
+              <img class="hero-bg-img" src="/static/assets/hero-sunset.png" alt="">
+              <div class="hero-scrim" aria-hidden="true"></div>
+              <div class="hero-content">
+                <div class="hero-eyebrow">Mock exam complete</div>
+                <div class="score-big" id="exam-score-big">0%</div>
+                <p class="hero-sub" id="exam-score-sub">0 of 0 correct</p>
+              </div>
+            </div>
+
+            <div class="browser-toolbar">
+              <h2 class="browser-title">Answer breakdown</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-exam-filter-breakdown">
+                <span class="ico ico-15 ico-filter" aria-hidden="true"></span>
+                <span id="exam-filter-label">Missed &amp; skipped (0)</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-exam-again">
+                <span class="ico ico-15 ico-retry" aria-hidden="true"></span>
+                <span>New mock exam</span>
+              </button>
+            </div>
+
+            <div id="exam-breakdown-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 7: SETTINGS (FULL WORKSPACE VIEW)
+             ================================================================ -->
+        <section id="view-settings" class="view" aria-label="Settings">
+          <div class="settings-grid">
+            <div class="settings-card">
+              <div class="settings-card-head">
+                <h2 class="settings-card-title">
+                  <span class="ico ico-20 ico-spark" aria-hidden="true"></span>
+                  <span>OpenCode Go</span>
+                </h2>
+                <span id="set-conn-badge" class="badge">Offline</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="set-api-key">API key</label>
+                <div class="key-input-wrap">
+                  <input type="password" id="set-api-key" class="input-control mono" placeholder="Paste your OpenCode Go API key (e.g. oc_sk_...)" autocomplete="off">
+                  <div class="key-inline-actions">
+                    <button type="button" class="key-inline-btn" id="btn-toggle-key-vis">Show</button>
+                    <button type="button" class="key-inline-btn is-danger" id="btn-clear-key">Clear</button>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-test-connection">
+                  <span class="ico ico-16 ico-check" aria-hidden="true"></span>
+                  <span>Test connection</span>
+                </button>
+                <span class="field-hint" id="set-key-hint">Leave blank to keep your saved key.</span>
+              </div>
+
+              <div class="sidebar-divider"></div>
+
+              <div class="settings-card-head">
+                <h3 class="mini-heading" style="font-size:15px;">Model catalog</h3>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-fetch-models">
+                  <span class="ico ico-14 ico-retry" aria-hidden="true"></span>
+                  <span>Fetch live models</span>
+                </button>
+              </div>
+              <div class="field-hint" id="set-models-meta" style="margin-top:-10px;">Loading model catalog...</div>
+
+              <div class="field-group">
+                <label class="field-label" for="set-default-model">Default model</label>
+                <select id="set-default-model" class="select-control"></select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="set-custom-model">Custom model ID fallback</label>
+                <input type="text" id="set-custom-model" class="input-control mono" placeholder="Optional model ID (e.g. kimi-k3)">
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="set-analysis-model">Code analysis</label>
+                  <select id="set-analysis-model" class="select-control"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="set-generation-model">Question generation</label>
+                  <select id="set-generation-model" class="select-control"></select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="set-ai-language">AI feedback language</label>
+                  <select id="set-ai-language" class="select-control">
+                    <option value="en">English</option>
+                    <option value="vi">Tiếng Việt</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="set-theme">IDE theme</label>
+                  <select id="set-theme" class="select-control">
+                    <option value="rpg">Pixel RPG (16-bit)</option>
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              <div class="settings-card">
+                <div class="settings-card-head">
+                  <h2 class="settings-card-title">
+                    <span class="ico ico-20 ico-goal" aria-hidden="true"></span>
+                    <span>Usage quota</span>
+                  </h2>
+                  <button type="button" class="btn-link-inline" id="btn-refresh-usage">
+                    <span class="ico ico-14 ico-retry" aria-hidden="true"></span>
+                    <span>Refresh</span>
+                  </button>
+                </div>
+                <div id="quota-meters" style="display:flex;flex-direction:column;gap:16px;">
+                  <div class="muted-text">Add your API key and save to inspect 5-hour rolling, weekly, and monthly limits.</div>
+                </div>
+              </div>
+
+              <div class="settings-card">
+                <h2 class="settings-card-title">
+                  <span class="ico ico-20 ico-stack" aria-hidden="true"></span>
+                  <span>Backup &amp; restore</span>
+                </h2>
+                <p class="muted-text" style="margin:0;">Save your decks, practice history and exams, or merge a previous backup without duplicating progress.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-export-backup">Export progress JSON</button>
+                  <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                    Import progress JSON
+                    <input type="file" id="input-import-backup" accept="application/json,.json" hidden>
+                  </label>
+                </div>
+                <div class="field-hint" id="backup-status"></div>
+              </div>
+
+              <div class="settings-card settings-card-danger">
+                <h2 class="settings-card-title">
+                  <span class="ico ico-20 ico-retry" aria-hidden="true"></span>
+                  <span>Reset learning progress</span>
+                </h2>
+                <p class="muted-text" style="margin:0;">Erase your quiz answers, coding submissions, and mock exam history on every deck. Your decks, questions, notes, and settings stay untouched.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                  <button type="button" class="btn btn-danger btn-sm" id="btn-clear-progress">
+                    <span class="ico ico-15 ico-retry" aria-hidden="true"></span>
+                    <span>Clear learning progress</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-rpg">
+                    <span>Reset RPG Hero (Lv.1)</span>
+                  </button>
+                </div>
+                <div class="field-hint" id="progress-status" role="status"></div>
+              </div>
+
+              <div class="settings-footer-bar">
+                <button type="button" class="btn btn-secondary" id="btn-settings-close">Close</button>
+                <button type="button" class="btn btn-primary" id="btn-save-settings">
+                  <span class="ico ico-16 ico-check" aria-hidden="true"></span>
+                  <span>Save changes</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 8: IMPORT PDF · STEP 2 REVIEW & CONFIGURE
+             ================================================================ -->
+        <section id="view-pdf-review" class="view" aria-label="Review imported PDF">
+          <div class="stepper">
+            <span class="step-item is-done"><span class="ico ico-15 ico-check" aria-hidden="true"></span> Select PDF</span>
+            <span>›</span>
+            <span class="step-item is-active"><span class="ico ico-15 ico-pages" aria-hidden="true"></span> Review &amp; configure</span>
+            <span>›</span>
+            <span class="step-item"><span class="ico ico-15 ico-spark" aria-hidden="true"></span> Generate deck</span>
+          </div>
+
+          <div class="pdf-review-grid">
+            <div class="settings-card">
+              <div class="settings-card-head">
+                <h2 class="settings-card-title">
+                  <span class="ico ico-19 ico-pages" aria-hidden="true"></span>
+                  <span>Extracted text</span>
+                </h2>
+                <span class="muted-text" id="pdf-review-total-pages">0 pages</span>
+              </div>
+
+              <div class="flagged-alert hidden" id="pdf-flagged-alert">
+                <strong id="pdf-flagged-title">0 pages need review</strong>
+                <span class="field-hint" style="color:var(--warning-secondary);">Click a page number to inspect or edit extracted text.</span>
+                <div class="flagged-page-chips" id="pdf-flagged-chips"></div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" id="pdf-page-label" for="pdf-page-editor">PAGE 1</label>
+                <textarea id="pdf-page-editor" class="textarea-control pdf-page-editor" rows="14"></textarea>
+              </div>
+
+              <div class="question-nav-footer" style="padding-top:4px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-pdf-prev-page">
+                  <span class="ico ico-15 ico-left" aria-hidden="true"></span>
+                  <span>Previous</span>
+                </button>
+                <span class="muted-text" id="pdf-page-indicator">Page 1 of 1</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-pdf-next-page">
+                  <span>Next</span>
+                  <span class="ico ico-15 ico-right" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h2 class="settings-card-title">
+                <span class="ico ico-19 ico-stack" aria-hidden="true"></span>
+                <span>Deck settings</span>
+              </h2>
+              <div class="field-group">
+                <label class="field-label" for="pdf-deck-title">Deck title</label>
+                <input type="text" id="pdf-deck-title" class="input-control" placeholder="e.g. Python Data Structures">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="pdf-mcqs-per-ch">MCQs per chapter (1–10)</label>
+                <input type="number" id="pdf-mcqs-per-ch" class="input-control" min="1" max="10" value="4">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="pdf-coding-per-ch">Coding exercises per chapter (0–2)</label>
+                <input type="number" id="pdf-coding-per-ch" class="input-control" min="0" max="2" value="1">
+              </div>
+              <label class="toggle-row">
+                <span class="field-label" style="color:var(--text-primary);">Send flagged pages as images</span>
+                <span class="toggle-switch">
+                  <input type="checkbox" id="pdf-use-vision" checked>
+                  <span class="toggle-track"></span>
+                </span>
+              </label>
+              <div class="field-hint" id="pdf-vision-note">0 of 6 image slots used.</div>
+
+              <div class="sidebar-divider"></div>
+              <div class="field-hint">
+                <strong class="text-brand" id="pdf-model-note">OpenCode Go</strong><br>
+                Generating notes and exercises usually takes 30–90 seconds.
+              </div>
+
+              <div id="pdf-import-error" class="status-callout err hidden"></div>
+
+              <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:6px;">
+                <button type="button" class="btn btn-secondary" id="btn-pdf-review-back">Back</button>
+                <button type="button" class="btn btn-primary" id="btn-confirm-pdf-import">
+                  <span class="ico ico-16 ico-spark" aria-hidden="true"></span>
+                  <span>Generate study deck</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       SLIDE-OVER DRAWER: NOTES & GOTCHAS
+       ==================================================================== -->
+  <dialog id="dlg-notes" class="drawer-dialog" aria-labelledby="dlg-notes-title">
+    <div class="dlg-header">
+      <h2 id="dlg-notes-title" class="dlg-title">
+        <span class="ico ico-19 ico-pages" aria-hidden="true"></span>
+        <span>Notes &amp; Gotchas</span>
+      </h2>
+      <form method="dialog">
+        <button class="dlg-close-btn" value="close" aria-label="Close Notes and Gotchas">
+          <span>Close</span>
+          <kbd>Esc</kbd>
+        </button>
+      </form>
+    </div>
+    <div class="dlg-body" id="dlg-notes-body"></div>
+  </dialog>
+
+  <!-- ====================================================================
+       MODAL: AI GENERATE QUESTIONS
+       ==================================================================== -->
+  <dialog id="dlg-ai-gen" class="modal-dialog" closedby="any" aria-labelledby="dlg-ai-gen-title">
+    <div class="dlg-header">
+      <h2 id="dlg-ai-gen-title" class="dlg-title">
+        <span class="ico ico-19 ico-spark" aria-hidden="true"></span>
+        <span>Generate questions</span>
+      </h2>
+      <form method="dialog">
+        <button class="dlg-close-btn" value="close" aria-label="Close Generate questions">
+          <kbd>Esc</kbd>
+          <span>×</span>
+        </button>
+      </form>
+    </div>
+    <div class="dlg-body">
+      <p class="muted-text" style="margin:0;">Add new practice material to your active deck.</p>
+      <div class="field-group">
+        <label class="field-label" for="gen-chapter">Chapter</label>
+        <select id="gen-chapter" class="select-control"></select>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Question type</span>
+        <div class="type-select-grid" role="group" aria-label="Question type">
+          <button type="button" class="type-card-btn active" data-gen-kind="mcq">
+            <span class="ico ico-16 ico-exam" aria-hidden="true"></span>
+            <span>Multiple choice</span>
+          </button>
+          <button type="button" class="type-card-btn" data-gen-kind="coding">
+            <span class="ico ico-16 ico-code" aria-hidden="true"></span>
+            <span>Coding exercise</span>
+          </button>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="field-group">
+          <label class="field-label" for="gen-count" id="gen-count-label">Count (1–8)</label>
+          <input id="gen-count" type="number" class="input-control" min="1" max="8" value="3">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="gen-difficulty">Difficulty</label>
+          <select id="gen-difficulty" class="select-control">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </div>
+      <label class="toggle-row">
+        <span class="field-label" style="color:var(--text-primary);">Focus on Python edge cases &amp; gotchas</span>
+        <span class="toggle-switch">
+          <input type="checkbox" id="gen-focus-gotchas" checked>
+          <span class="toggle-track"></span>
+        </span>
+      </label>
+      <div class="info-callout">
+        <span class="ico ico-16 ico-check" aria-hidden="true"></span>
+        <span id="gen-info-text">Generated MCQs include explanations and are saved directly to the selected chapter.</span>
+      </div>
+      <div id="gen-status" class="status-callout hidden"></div>
+    </div>
+    <div class="dlg-footer">
+      <form method="dialog">
+        <button type="submit" class="btn btn-secondary" value="cancel">Cancel</button>
+      </form>
+      <button type="button" class="btn btn-primary" id="btn-run-ai-gen">
+        <span class="ico ico-16 ico-spark" aria-hidden="true"></span>
+        <span id="gen-submit-label">Generate 3 questions</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- ====================================================================
+       MODAL: IMPORT PDF · STEP 1 SELECT
+       ==================================================================== -->
+  <dialog id="dlg-pdf" class="modal-dialog" closedby="any" aria-labelledby="dlg-pdf-title">
+    <div class="dlg-header">
+      <h2 id="dlg-pdf-title" class="dlg-title">
+        <span class="ico ico-19 ico-upload" aria-hidden="true"></span>
+        <span>Import PDF</span>
+      </h2>
+      <form method="dialog">
+        <button class="dlg-close-btn" value="close" aria-label="Close Import PDF">
+          <kbd>Esc</kbd>
+          <span>×</span>
+        </button>
+      </form>
+    </div>
+    <div class="dlg-body">
+      <div class="stepper">
+        <span class="step-item is-active">1 Select PDF</span>
+        <span>›</span>
+        <span class="step-item">2 Review</span>
+        <span>›</span>
+        <span class="step-item">3 Generate deck</span>
+      </div>
+
+      <div class="dropzone" id="pdf-dropzone">
+        <span class="ico ico-24 ico-upload" aria-hidden="true"></span>
+        <strong style="font-size:15px;">Drop a lecture PDF here</strong>
+        <span class="field-hint">PDF only · Up to 40 MB</span>
+        <label class="btn btn-secondary btn-sm" style="margin-top:6px;cursor:pointer;">
+          Choose PDF
+          <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" hidden>
+        </label>
+      </div>
+
+      <div class="file-chip hidden" id="pdf-file-chip">
+        <div class="file-chip-left">
+          <span class="ico ico-17 ico-pages" aria-hidden="true"></span>
+          <span class="file-chip-name" id="pdf-file-name"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+          <span class="muted-text" id="pdf-file-size"></span>
+          <button type="button" class="btn-icon" id="btn-pdf-remove-file" aria-label="Remove selected file">×</button>
+        </div>
+      </div>
+
+      <p class="field-hint" style="margin:0;">Text is extracted on your device. You can review it before sending it to OpenCode Go.</p>
+      <div id="pdf-select-status" class="status-callout err hidden"></div>
+    </div>
+    <div class="dlg-footer">
+      <form method="dialog">
+        <button type="submit" class="btn btn-secondary" value="cancel">Cancel</button>
+      </form>
+      <button type="button" class="btn btn-primary" id="btn-analyze-pdf" disabled>
+        <span>Extract &amp; inspect</span>
+        <span class="ico ico-16 ico-right" aria-hidden="true"></span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- ====================================================================
+       MODAL: IMPORT PDF · STEP 3 GENERATING DECK
+       ==================================================================== -->
+  <dialog id="dlg-pdf-progress" class="modal-dialog" aria-labelledby="dlg-pdf-prog-title">
+    <div class="dlg-header">
+      <h2 id="dlg-pdf-prog-title" class="dlg-title">
+        <span class="ico ico-19 ico-spark" aria-hidden="true"></span>
+        <span>Generating study deck</span>
+      </h2>
+      <span class="muted-text">Step 3 of 3</span>
+    </div>
+    <div class="dlg-body">
+      <strong id="pdf-prog-deck-name" style="font-size:15px;">Study deck</strong>
+      <div class="progress-steps-list">
+        <div class="prog-step is-done" id="prog-step-1"><span class="ico ico-16 ico-check" aria-hidden="true"></span> <span id="prog-step-1-text">Extracted pages</span></div>
+        <div class="prog-step is-done" id="prog-step-2"><span class="ico ico-16 ico-check" aria-hidden="true"></span> <span id="prog-step-2-text">Reviewed flagged pages</span></div>
+        <div class="prog-step is-active" id="prog-step-3"><span class="ico ico-16 ico-spark" aria-hidden="true"></span> <span>Creating notes and practice questions</span></div>
+        <div class="prog-step" id="prog-step-4"><span class="ico ico-16 ico-code" aria-hidden="true"></span> <span>Testing coding exercises</span></div>
+      </div>
+      <div class="quota-track">
+        <div class="progress-fill" id="pdf-prog-bar" style="width:52%;"></div>
+      </div>
+      <p class="field-hint" style="margin:0;">This usually takes 30–90 seconds. Your new deck will open when it's ready.</p>
+    </div>
+  </dialog>
+
+  <!-- ====================================================================
+       MODAL: CLEAR LEARNING PROGRESS (CONFIRMATION)
+       ==================================================================== -->
+  <dialog id="dlg-clear-progress" class="modal-dialog" closedby="any" aria-labelledby="dlg-clear-progress-title">
+    <div class="dlg-header">
+      <h2 id="dlg-clear-progress-title" class="dlg-title dlg-title-danger">
+        <span class="ico ico-19 ico-retry" aria-hidden="true"></span>
+        <span>Clear learning progress?</span>
+      </h2>
+      <form method="dialog">
+        <button class="dlg-close-btn" value="cancel" aria-label="Close clear progress dialog">
+          <kbd>Esc</kbd>
+          <span>×</span>
+        </button>
+      </form>
+    </div>
+    <div class="dlg-body">
+      <p class="muted-text" style="margin:0;">This permanently erases your learning progress across every deck:</p>
+      <ul class="reset-impact-list">
+        <li>All MCQ answers, mastery, accuracy, and active mistakes</li>
+        <li>All coding submissions, test verdicts, and submission history</li>
+        <li>All mock exam results</li>
+      </ul>
+      <div class="status-callout err">
+        Your decks, questions, notes, and settings (including your API key) are kept. This action cannot be undone.
+      </div>
+      <div id="clear-progress-error" class="status-callout err hidden"></div>
+    </div>
+    <div class="dlg-footer">
+      <form method="dialog">
+        <button type="submit" class="btn btn-secondary" value="cancel" id="btn-cancel-clear-progress">Cancel</button>
+      </form>
+      <button type="button" class="btn btn-danger" id="btn-confirm-clear-progress">
+        <span class="ico ico-16 ico-retry" aria-hidden="true"></span>
+        <span id="btn-confirm-clear-label">Clear progress</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- ====================================================================
+       MODAL: DELETE CODING EXERCISE (CONFIRMATION)
+       ==================================================================== -->
+  <dialog id="dlg-delete-coding" class="modal-dialog" closedby="any" aria-labelledby="dlg-delete-coding-title">
+    <div class="dlg-header">
+      <h2 id="dlg-delete-coding-title" class="dlg-title dlg-title-danger">
+        <span class="ico ico-19 ico-code" aria-hidden="true"></span>
+        <span>Delete coding exercise?</span>
+      </h2>
+      <form method="dialog">
+        <button class="dlg-close-btn" value="cancel" aria-label="Close delete exercise dialog">
+          <kbd>Esc</kbd>
+          <span>&times;</span>
+        </button>
+      </form>
+    </div>
+    <div class="dlg-body">
+      <p class="muted-text" style="margin:0;">You are about to permanently delete:</p>
+      <div class="delete-coding-box">
+        <div class="delete-coding-name" id="delete-coding-name"></div>
+        <div class="delete-coding-meta" id="delete-coding-meta"></div>
+      </div>
+      <ul class="reset-impact-list">
+        <li>The exercise and its editor starter code</li>
+        <li>All of your submissions, verdicts, and test history for this exercise</li>
+      </ul>
+      <div class="status-callout err">
+        Other exercises, your notes, and settings are kept. This action cannot be undone.
+      </div>
+      <div id="delete-coding-error" class="status-callout err hidden"></div>
+    </div>
+    <div class="dlg-footer">
+      <form method="dialog">
+        <button type="submit" class="btn btn-secondary" value="cancel" id="btn-cancel-delete-coding">Cancel</button>
+      </form>
+      <button type="button" class="btn btn-danger" id="btn-confirm-delete-coding">
+        <span class="ico ico-16 ico-code" aria-hidden="true"></span>
+        <span id="btn-confirm-delete-coding-label">Delete exercise</span>
+      </button>
+    </div>
+  </dialog>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ====================================================================
+       RPG DIALOGS
+       ==================================================================== -->
+  <!-- 1. Hero Creation -->
+  <dialog id="dlg-rpg-hero-create" class="rpg-dialog" aria-labelledby="rpg-hero-create-title">
+    <div class="rpg-dlg-head">
+      <h2 id="rpg-hero-create-title" class="rpg-dlg-title">⚔️ Choose Your Hero</h2>
+      <span style="font-family:var(--font-pixel);font-size:9px;color:#c8c0eb;">PYTHORIA GUILD</span>
+    </div>
+    <div class="rpg-dlg-body">
+      <p style="margin:0 0 12px;color:#ded8f7;font-size:13px;">Every coder begins at Level 1. Name your hero and choose a class for your journey through Pythoria!</p>
+      <div class="field-group">
+        <label class="field-label" for="rpg-hero-name-input" style="font-family:var(--font-pixel);font-size:10px;color:#ffe48a;">Hero Name</label>
+        <input id="rpg-hero-name-input" type="text" class="input-control" maxlength="24" placeholder="e.g. Ari, Minh, PyKnight...">
+      </div>
+      <div class="rpg-class-grid" id="rpg-class-grid"></div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+        <button type="button" class="rpg-tb-btn is-gold" id="btn-rpg-create-confirm" style="padding:10px 18px;font-size:11px;">Start Adventure →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 2. Turn-Based Battle Arena -->
+  <dialog id="dlg-rpg-battle" class="rpg-dialog rpg-dialog-wide rpg-battle-dialog" aria-labelledby="rpg-battle-title">
+    <div class="rpg-dlg-head">
+      <h2 id="rpg-battle-title" class="rpg-dlg-title">⚔️ Battle!</h2>
+      <div class="rpg-dlg-head-actions">
+        <button type="button" class="rpg-tb-btn rpg-fullscreen-btn" id="btn-battle-fullscreen" data-dialog-fullscreen="dlg-rpg-battle" aria-label="Enter battle fullscreen" aria-pressed="false" title="Toggle battle fullscreen (Esc exits)">
+          <span class="rpg-fs-icon" aria-hidden="true">⛶</span><span class="rpg-fs-label">Fullscreen</span>
+        </button>
+        <button type="button" class="rpg-tb-btn" id="btn-battle-flee">Run Away</button>
+      </div>
+    </div>
+    <div class="rpg-battle-scroll" id="rpg-battle-scroll">
+      <div class="rpg-battle-stage" id="rpg-battle-stage">
+        <div class="rpg-battle-hud-strip">
+          <div class="rpg-fighter-box">
+            <div class="rpg-fighter-name">
+              <span id="rpg-bf-hero-name">Hero</span>
+              <span id="rpg-bf-hero-hp">95/95</span>
+            </div>
+            <div class="rpg-fighter-track"><div class="rpg-fighter-fill hero" id="rpg-bf-hero-fill" style="width:100%;"></div></div>
+          </div>
+          <div class="rpg-fighter-box is-enemy" id="rpg-bf-enemy-box">
+            <div class="rpg-fighter-name">
+              <span id="rpg-bf-enemy-name">Monster</span>
+              <span id="rpg-bf-enemy-hp">100/100</span>
+            </div>
+            <div class="rpg-fighter-track"><div class="rpg-fighter-fill enemy" id="rpg-bf-enemy-fill" style="width:100%;"></div></div>
+          </div>
+        </div>
+        <div class="rpg-actor">
+          <div class="rpg-actor-shadow"></div>
+          <img id="rpg-bf-hero-sprite" src="/static/assets/rpg/hero_mage.png" alt="Hero" class="rpg-battle-sprite">
+          <img id="rpg-bf-pet-sprite" src="" alt="Pet" class="rpg-battle-sprite is-pet hidden">
+        </div>
+        <div class="rpg-actor">
+          <div class="rpg-actor-shadow"></div>
+          <img id="rpg-bf-enemy-sprite" src="/static/assets/rpg/mon_slime.png" alt="Enemy" class="rpg-battle-sprite">
+        </div>
+      </div>
+      <div class="rpg-battle-panel">
+        <div class="rpg-battle-prompt" id="rpg-battle-prompt"></div>
+        <div class="rpg-battle-options" id="rpg-battle-options"></div>
+        <div class="rpg-battle-feedback hidden" id="rpg-battle-feedback"></div>
+      </div>
+    </div>
+    <div class="rpg-battle-footer">
+      <div class="rpg-battle-items">
+        <button type="button" class="rpg-tb-btn" id="btn-battle-potion">🧪 Potion (2)</button>
+        <button type="button" class="rpg-tb-btn" id="btn-battle-hint">📜 Hint (2)</button>
+      </div>
+      <button type="button" class="rpg-tb-btn is-gold hidden" id="btn-battle-next" style="padding:8px 16px;">Next →</button>
+    </div>
+  </dialog>
+
+  <!-- 3. World Gate Chapter Dungeon Selector -->
+  <dialog id="dlg-rpg-gate" class="rpg-dialog rpg-dialog-wide" closedby="any" aria-labelledby="rpg-gate-title">
+    <div class="rpg-dlg-head">
+      <h2 id="rpg-gate-title" class="rpg-dlg-title">🌀 World Gate — Chapter Dungeons</h2>
+      <form method="dialog"><button class="rpg-tb-btn" value="close">Close</button></form>
+    </div>
+    <div class="rpg-dlg-body">
+      <p style="margin:0 0 12px;color:#c8c0eb;font-size:12.5px;">Choose a chapter realm to explore. Works for all UEH chapters and any custom imported PDF decks!</p>
+      <div class="rpg-grid-3" id="rpg-gate-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- 4. Chapter Boss Altar -->
+  <dialog id="dlg-rpg-boss-altar" class="rpg-dialog" closedby="any" aria-labelledby="rpg-boss-altar-title">
+    <div class="rpg-dlg-head">
+      <h2 id="rpg-boss-altar-title" class="rpg-dlg-title">👑 Boss Altar</h2>
+      <form method="dialog"><button class="rpg-tb-btn" value="close">Close</button></form>
+    </div>
+    <div class="rpg-dlg-body">
+      <p id="rpg-boss-altar-sub" style="margin:0 0 12px;color:#f5d292;font-size:12.5px;"></p>
+      <div class="rpg-grid-2" id="rpg-boss-list"></div>
+    </div>
+  </dialog>
+
+  <!-- 5. Item & Gear Shop -->
+  <dialog id="dlg-rpg-shop" class="rpg-dialog rpg-dialog-wide" closedby="any" aria-labelledby="rpg-shop-title">
+    <div class="rpg-dlg-head">
+      <h2 id="rpg-shop-title" class="rpg-dlg-title">⚒️ Pythoria Shop &amp; Forge</h2>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="rpg-price-tag" id="rpg-shop-gold">💰 50 G</span>
+        <form method="dialog"><button class="rpg-tb-btn" value="close">Close</button></form>
+      </div>
+    </div>
+    <div class="rpg-dlg-body">
+      <div class="rpg-tabs">
+        <button type="button" class="rpg-tab-btn active" data-shop-tab="consumable">🧪 Potions &amp; Scrolls</button>
+        <button type="button" class="rpg-tab-btn" data-shop-tab="weapon">⚔️ Weapons</button>
+        <button type="button" class="rpg-tab-btn" data-shop-tab="armor">🛡️ Armor</button>
+        <button type="button" class="rpg-tab-btn" data-shop-tab="pet">🐾 Companion Pets</button>
+      </div>
+      <div class="rpg-grid-2" id="rpg-shop-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- 6. Hero Sheet / Bestiary / Badges -->
+  <dialog id="dlg-rpg-codex" class="rpg-dialog rpg-dialog-wide" closedby="any" aria-labelledby="rpg-codex-title">
+    <div class="rpg-dlg-head">
+      <h2 id="rpg-codex-title" class="rpg-dlg-title">👑 Hero Codex &amp; Bestiary</h2>
+      <form method="dialog"><button class="rpg-tb-btn" value="close">Close</button></form>
+    </div>
+    <div class="rpg-dlg-body">
+      <div class="rpg-tabs">
+        <button type="button" class="rpg-tab-btn active" data-codex-tab="hero">🧙 Hero &amp; Titles</button>
+        <button type="button" class="rpg-tab-btn" data-codex-tab="bestiary">📖 Bestiary</button>
+        <button type="button" class="rpg-tab-btn" data-codex-tab="badges">🏆 Badges</button>
+      </div>
+      <div id="rpg-codex-body"></div>
+    </div>
+  </dialog>
+
+  <!-- 7. Defeat / Shrine Respawn -->
+  <dialog id="dlg-rpg-defeat" class="rpg-dialog rpg-dialog-sm" aria-labelledby="rpg-defeat-title">
+    <div class="rpg-dlg-head" style="border-bottom-color:#ff6b80;">
+      <h2 id="rpg-defeat-title" class="rpg-dlg-title" style="color:#ff8294;">💀 Defeated!</h2>
+    </div>
+    <div class="rpg-dlg-body" style="text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;">
+      <p id="rpg-defeat-reason" style="margin:0;font-size:13.5px;color:#ffd0d8;"></p>
+      <div style="font-size:12px;color:#b8f5cf;padding:10px 14px;background:#133628;border:2px solid #46e088;">
+        The Healing Shrine restores you to <strong>50% HP</strong>. Purify mistakes there to recover to 100% + bonus XP!
+      </div>
+      <button type="button" class="rpg-tb-btn is-gold" id="btn-defeat-respawn" style="padding:10px 20px;">Wake at Healing Shrine →</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/static/js/app.js?v=4"></script>
+</body>
+</html>

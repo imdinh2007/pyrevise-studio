@@ -1,0 +1,130 @@
+{
+  "id": "code_ch09_update_csv",
+  "chapter_id": "ch09",
+  "title": "Update & Sort Student CSV (UEH P122–125)",
+  "difficulty": "medium",
+  "source": "pdf_original",
+  "runner_type": "file_csv",
+  "entry_point": "update_student_csv",
+  "description_md": "From UEH CSV slides: Write `update_student_csv(input_path, output_path, target_name, bonus)` that:\n1. Reads `input_path` using `csv.DictReader` (columns: `Name,Age,Score`).\n2. Adds `bonus` (int) to the `Score` of any student whose `Name == target_name` (cap not required).\n3. Writes all updated rows to `output_path` with `csv.DictWriter` (header `Name,Age,Score`, `newline=''`).\n4. Returns a list of `(Name, int_score)` tuples sorted **descending by numeric score** (tie-break by `Name` ascending).",
+  "starter_code": "import csv\n\ndef update_student_csv(input_path, output_path, target_name, bonus):\n    pass\n",
+  "reference_solution": "import csv\n\ndef update_student_csv(input_path, output_path, target_name, bonus):\n    with open(input_path, 'r', encoding='utf-8', newline='') as f:\n        students = list(csv.DictReader(f))\n    for s in students:\n        if s['Name'] == target_name:\n            s['Score'] = str(int(s['Score']) + int(bonus))\n    with open(output_path, 'w', encoding='utf-8', newline='') as f:\n        writer = csv.DictWriter(f, fieldnames=['Name', 'Age', 'Score'])\n        writer.writeheader()\n        writer.writerows(students)\n    ranked = sorted(students, key=lambda s: (-int(s['Score']), s['Name']))\n    return [(s['Name'], int(s['Score'])) for s in ranked]\n",
+  "hints": [
+    "Cast `int(s['Score'])` when updating AND when sorting so `'100'` ranks above `'90'`!",
+    "Pass `newline=''` and `encoding='utf-8'` when writing the output CSV."
+  ],
+  "constraints": {},
+  "visible_tests": [
+    {
+      "label": "UEH An +5 example",
+      "setup_files": {
+        "data.csv": "Name,Age,Score\nAn,20,85\nBinh,21,90\nChi,19,78\nDung,22,95\n"
+      },
+      "args": [
+        "data.csv",
+        "out.csv",
+        "An",
+        5
+      ],
+      "expected": [
+        [
+          "Dung",
+          95
+        ],
+        [
+          "An",
+          90
+        ],
+        [
+          "Binh",
+          90
+        ],
+        [
+          "Chi",
+          78
+        ]
+      ],
+      "expected_files": {
+        "out.csv": "Name,Age,Score\nAn,20,90\nBinh,21,90\nChi,19,78\nDung,22,95\n"
+      }
+    }
+  ],
+  "hidden_tests": [
+    {
+      "label": "Target pushes past 100 (string sort trap)",
+      "setup_files": {
+        "data.csv": "Name,Age,Score\nAn,20,95\nBinh,21,98\nChi,19,9\n"
+      },
+      "args": [
+        "data.csv",
+        "out.csv",
+        "An",
+        7
+      ],
+      "expected": [
+        [
+          "An",
+          102
+        ],
+        [
+          "Binh",
+          98
+        ],
+        [
+          "Chi",
+          9
+        ]
+      ],
+      "expected_files": {
+        "out.csv": "Name,Age,Score\nAn,20,102\nBinh,21,98\nChi,19,9\n"
+      }
+    },
+    {
+      "label": "Target not found leaves scores unchanged",
+      "setup_files": {
+        "data.csv": "Name,Age,Score\nMinh,20,70\nLan,21,80\n"
+      },
+      "args": [
+        "data.csv",
+        "out.csv",
+        "Ghost",
+        10
+      ],
+      "expected": [
+        [
+          "Lan",
+          80
+        ],
+        [
+          "Minh",
+          70
+        ]
+      ],
+      "expected_files": {
+        "out.csv": "Name,Age,Score\nMinh,20,70\nLan,21,80\n"
+      }
+    },
+    {
+      "label": "Negative bonus deducts points",
+      "setup_files": {
+        "data.csv": "Name,Age,Score\nHoa,20,88\n"
+      },
+      "args": [
+        "data.csv",
+        "out.csv",
+        "Hoa",
+        -8
+      ],
+      "expected": [
+        [
+          "Hoa",
+          80
+        ]
+      ],
+      "expected_files": {
+        "out.csv": "Name,Age,Score\nHoa,20,80\n"
+      }
+    }
+  ],
+  "random_generator_code": "def generate_cases(rng, count):\n    names = ['An', 'Binh', 'Chi', 'Dung', 'Lan', 'Nam']\n    cases = []\n    for _ in range(count):\n        chosen = rng.sample(names, rng.randint(2, 5))\n        lines = ['Name,Age,Score'] + [f'{nm},{rng.randint(18,24)},{rng.randint(50,99)}' for nm in chosen]\n        target = rng.choice(chosen + ['Unknown'])\n        bonus = rng.randint(-5, 15)\n        cases.append({\n            'setup_files': {'data.csv': '\\n'.join(lines) + '\\n'},\n            'args': ['data.csv', 'out.csv', target, bonus],\n            'check_files': ['out.csv'],\n        })\n    return cases\n"
+}
